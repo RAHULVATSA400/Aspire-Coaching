@@ -755,6 +755,20 @@ function submitTest() {
   document.getElementById('res-correct').textContent = correct;
   document.getElementById('res-wrong').textContent = wrong;
   document.getElementById('res-unattempted').textContent = unattempted;
+    const newResult = {
+    testName: document.title.replace(' - Aspire Coaching Centre', ''),
+    date: new Date().toLocaleDateString('en-IN') + ' ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+    score: finalScore,
+    totalMarks: questions.length,
+    totalQuestions: questions.length,
+    attempted: correct + wrong,
+    correct: correct,
+    wrong: wrong
+  };
+  const oldResults = JSON.parse(localStorage.getItem('aspire_results') || '[]');
+  oldResults.push(newResult);
+  localStorage.setItem('aspire_results', JSON.stringify(oldResults));
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
