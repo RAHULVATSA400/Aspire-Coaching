@@ -1,0 +1,768 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALP CBT-2 Basic Science & Engineering Mock Test - Aspire Coaching Centre</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --subtext: #6b7280;
+    --border: #d1d5db;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+    --option-hover: #eff6ff;
+  }
+  body.dark {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f9fafb;
+    --subtext: #9ca3af;
+    --border: #374151;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --option-hover: #283548;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 140px; transition: 0.2s; }
+
+  /* Header */
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .brand { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand span { display: block; font-size: 11px; font-weight: 400; opacity: 0.9; }
+  .header-controls { display: flex; align-items: center; gap: 10px; }
+  .timer {
+    background: rgba(0,0,0,0.25);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  /* Main Question Container */
+  .container { max-width: 800px; margin: 16px auto; padding: 0 12px; }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .watermark-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-22deg);
+    font-size: 26px;
+    font-weight: 800;
+    color: rgba(128, 128, 128, 0.08);
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--subtext);
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .marks-badge { font-weight: 600; }
+  .marks-badge .pos { color: var(--success); }
+  .marks-badge .neg { color: var(--danger); }
+  .q-text { font-size: 16.5px; font-weight: 600; line-height: 1.55; margin-bottom: 16px; position: relative; z-index: 1; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .option:hover { background: var(--option-hover); border-color: var(--primary); }
+  .option.selected { background: var(--option-hover); border-color: var(--primary); font-weight: 600; }
+  .opt-circle {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--subtext);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .option.selected .opt-circle { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Action Buttons */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-prev { background: #6b7280; color: #fff; }
+  .btn-clear { background: var(--warning); color: #111827; }
+  .btn-next { background: var(--primary); color: #fff; }
+  .btn-submit { background: var(--success); color: #fff; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Bottom Fixed Question Palette */
+  .palette-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 2px solid var(--primary);
+    padding: 8px 12px;
+    z-index: 99;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.1);
+  }
+  .palette-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: var(--subtext);
+  }
+  .palette-watermark { font-weight: 700; color: var(--primary); }
+  .palette-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 6px 2px;
+    scrollbar-width: thin;
+  }
+  .p-btn {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .p-btn.active { border: 2.5px solid var(--primary); transform: scale(1.06); }
+  .p-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+  .p-btn.visited { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+  body.dark .p-btn.visited { background: #7f1d1d; color: #fecaca; border-color: #ef4444; }
+
+  /* Result & Analysis Section */
+  #result-screen { display: none; max-width: 800px; margin: 16px auto; padding: 0 12px; }
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  @media(min-width: 600px) { .score-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-box {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .stat-box h3 { font-size: 20px; margin-bottom: 4px; }
+  .stat-box p { font-size: 12px; color: var(--subtext); }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .review-opt {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 6px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+  }
+  .rev-correct { background: rgba(22, 163, 74, 0.16); border-color: var(--success); font-weight: 600; }
+  .rev-wrong { background: rgba(220, 38, 38, 0.16); border-color: var(--danger); font-weight: 600; }
+  .exp-box {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--bg);
+    border-left: 3px solid var(--primary);
+    font-size: 13.5px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    ASPIRE COACHING CENTRE
+    <span>ALP CBT-2: Basic Science & Engineering (45 Qs)</span>
+  </div>
+  <div class="header-controls">
+    <div class="timer" id="timer">40:00</div>
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle Dark Mode">🌓</button>
+  </div>
+</header>
+
+<div class="container" id="quiz-screen">
+  <div class="q-card">
+    <div class="watermark-bg">ASPIRE COACHING CENTRE</div>
+    <div class="q-meta">
+      <span id="q-number">प्रश्न 1 / 45</span>
+      <span class="marks-badge"><span class="pos">+1.0</span> | <span class="neg">-0.33</span></span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options-list"></div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-prev" id="prev-btn" onclick="prevQ()">⬅ Previous</button>
+    <button class="btn btn-clear" onclick="clearResponse()">Clear Response</button>
+    <button class="btn btn-next" id="next-btn" onclick="nextQ()">Save & Next ➡</button>
+    <button class="btn btn-submit" onclick="confirmSubmit()">Submit Test</button>
+  </div>
+</div>
+
+<div class="palette-drawer" id="palette-drawer">
+  <div class="palette-header">
+    <span>Question Palette (1-45)</span>
+    <span class="palette-watermark">Aspire Coaching Centre</span>
+  </div>
+  <div class="palette-scroll" id="palette-list"></div>
+</div>
+
+<div id="result-screen">
+  <div class="score-card">
+    <h2 style="color: var(--primary);">📊 परीक्षा परिणाम (Score Analysis)</h2>
+    <p style="font-size: 13px; color: var(--subtext); margin-top: 4px;">Aspire Coaching Centre -- ALP CBT-2 Mock Test</p>
+    <div class="score-grid">
+      <div class="stat-box">
+        <h3 id="res-score" style="color: var(--primary);">0</h3>
+        <p>कुल अंक (45 में से)</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="res-correct" style="color: var(--success);">0</h3>
+        <p>सही उत्तर (+1)</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="res-wrong" style="color: var(--danger);">0</h3>
+        <p>गलत उत्तर (-1/3)</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="res-unattempted" style="color: var(--warning);">0</h3>
+        <p>अनुत्तरित (Skipped)</p>
+      </div>
+    </div>
+    <button class="btn btn-next" style="margin-top: 16px;" onclick="location.reload()">🔄 पुनः टेस्ट दें (Restart)</button>
+  </div>
+  <h3 style="margin-bottom: 12px;">📝 विस्तृत उत्तर एवं समाधान (Post-Test Solutions)</h3>
+  <div id="review-list"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "फायर हाइड्रेंट (Fire Hydrant) का मुख्य कार्य क्या होता है?",
+    options: ["हवा के दबाव को मापना", "बिजली की आपूर्ति बंद करना", "धुएं को बाहर निकालना", "आग बुझाने के लिए उच्च दबाव पर पानी की आपूर्ति करना"],
+    ans: 3,
+    exp: "फायर हाइड्रेंट भूमिगत जल पाइपलाइन से जुड़ा होता है और आग बुझाने के लिए उच्च दबाव पर पानी उपलब्ध कराता है।"
+  },
+  {
+    q: "जब चलती हुई कार में अचानक ब्रेक लगाया जाता है, तो उसकी गतिज ऊर्जा मुख्य रूप से किस रूप की ऊर्जा में बदल जाएगी?",
+    options: ["स्थितिज ऊर्जा", "ध्वनि ऊर्जा", "ऊष्मा ऊर्जा", "रासायनिक ऊर्जा"],
+    ans: 2,
+    exp: "ब्रेक लगाने पर घर्षण (Friction) के कारण कार की गतिज ऊर्जा मुख्य रूप से ऊष्मा ऊर्जा (Heat Energy) में बदल जाती है।"
+  },
+  {
+    q: "किसी इंजीनियरिंग ड्राइंग में बिंदु (Point) किसे कहा जाता है?",
+    options: ["जिसकी केवल लंबाई होती है", "जिसकी लंबाई और चौड़ाई दोनों होती हैं", "जो एक निश्चित स्थिति बताता है और जिसका कोई आकार, लंबाई या चौड़ाई नहीं होती", "जिसकी त्रिज्या होती है"],
+    ans: 2,
+    exp: "इंजीनियरिंग ड्राइंग में बिंदु केवल एक स्थान या स्थिति (Position) को दर्शाता है; इसकी कोई विमा (लंबाई, चौड़ाई, ऊंचाई) नहीं होती।"
+  },
+  {
+    q: "ईमेल (Email) का मुख्य रूप से किस लिए उपयोग किया जाता है?",
+    options: ["सिस्टम सॉफ्टवेयर अपडेट करने के लिए", "इलेक्ट्रॉनिक माध्यम से संदेश और फाइलें भेजने के लिए", "हार्ड ड्राइव को फॉर्मेट करने के लिए", "इंटरनेट स्पीड बढ़ाने के लिए"],
+    ans: 1,
+    exp: "ईमेल का मुख्य उद्देश्य इंटरनेट के माध्यम से डिजिटल संदेश (Messages) और संलग्न फाइलें भेजना व प्राप्त करना है।"
+  },
+  {
+    q: "थर्ड एंगल प्रोजेक्शन (Third Angle Projection) में वस्तु को प्रक्षेप तल के सापेक्ष कहाँ रखा जाता है?",
+    options: ["प्रथम चतुर्थांश (First Quadrant) में", "द्वितीय चतुर्थांश (Second Quadrant) में", "तृतीय चतुर्थांश (Third Quadrant) में", "चतुर्थ चतुर्थांश (Fourth Quadrant) में"],
+    ans: 2,
+    exp: "थर्ड एंगल प्रोजेक्शन में वस्तु को तृतीय चतुर्थांश (Third Quadrant) में प्रक्षेप तल के पीछे रखा जाता है।"
+  },
+  {
+    q: "एक कार 2 घंटे में 60 km उत्तर की ओर चलती है और फिर अगले 1 घंटे में 40 km दक्षिण की ओर चलती है। पूरी यात्रा में कार का औसत वेग क्या होगा?",
+    options: ["6.7 km/h उत्तर", "6.7 km/h दक्षिण", "33.3 km/h उत्तर", "20 km/h दक्षिण"],
+    ans: 0,
+    exp: "कुल विस्थापन = 60 km (उत्तर) - 40 km (दक्षिण) = 20 km (उत्तर)। कुल समय = 2 + 1 = 3 घंटे। औसत वेग = 20 / 3 = 6.67 km/h (लगभग 6.7 km/h उत्तर)।"
+  },
+  {
+    q: "एक साइकिल सवार सीधी सड़क पर 16 सेकंड में 120 मीटर तय करता है और फिर उसी प्रकार की सड़क पर 24 सेकंड में 180 मीटर तय करता है। पूरी यात्रा में साइकिल सवार की औसत चाल बताएं।",
+    options: ["6.5 m/s", "8.0 m/s", "5.0 m/s", "7.5 m/s"],
+    ans: 3,
+    exp: "कुल दूरी = 120 + 180 = 300 m; कुल समय = 16 + 24 = 40 s। औसत चाल = 300 / 40 = 7.5 m/s।"
+  },
+  {
+    q: "एक वस्तु का द्रव्यमान 10 kg है। चंद्रमा पर उसका भार पृथ्वी पर उसके भार की तुलना में कैसा होगा?",
+    options: ["पृथ्वी के भार के बराबर होगा", "पृथ्वी के भार का 6 गुना होगा", "पृथ्वी के भार का 1/6 (कम) होगा", "शून्य हो जाएगा"],
+    ans: 2,
+    exp: "चंद्रमा पर गुरुत्वीय त्वरण पृथ्वी का 1/6 होता है, इसलिए चंद्रमा पर वस्तु का भार पृथ्वी के भार का 1/6 (कम) होगा।"
+  },
+  {
+    q: "निम्नलिखित में से कौन सा इनपुट और आउटपुट दोनों प्रकार का उपकरण है?",
+    options: ["कीबोर्ड", "प्रिंटर", "माउस", "टच स्क्रीन मॉनिटर"],
+    ans: 3,
+    exp: "टच स्क्रीन मॉनिटर स्क्रीन पर आउटपुट दिखाता है और स्पर्श के माध्यम से इनपुट भी ग्रहण करता है।"
+  },
+  {
+    q: "एम्बिएंट एयर क्वालिटी स्टैंडर्ड (Ambient Air Quality Standards) का मुख्य उद्देश्य क्या है?",
+    options: ["केवल वाहनों की गति सीमित करना", "कारखानों को पूरी तरह बंद करना", "बारिश के पानी का संरक्षण करना", "जन स्वास्थ्य की रक्षा के लिए विशिष्ट प्रदूषकों की कानूनी रूप से अनुमत सीमाएं निर्धारित करना"],
+    ans: 3,
+    exp: "वायु गुणवत्ता मानक मानव स्वास्थ्य और पर्यावरण की सुरक्षा के लिए वायु प्रदूषकों की अधिकतम अनुमत सीमा तय करते हैं।"
+  },
+  {
+    q: "अपशिष्ट जल उपचार (Wastewater Treatment) के दौरान नाइट्रोजन और फास्फोरस दोनों की सांद्रता को सबसे प्रभावी ढंग से कौन सी विधि कम करती है?",
+    options: ["रासायनिक और जैविक विधि (Chemical & Biological Treatment)", "केवल छानना (Filtration)", "केवल उबालना (Boiling)", "केवल अवसादन (Sedimentation)"],
+    ans: 0,
+    exp: "जैविक (नाइट्रीकरण/विनाइट्रीकरण) और रासायनिक (फिटकरी आदि द्वारा अवक्षेपण) विधियों से नाइट्रोजन और फास्फोरस को प्रभावी ढंग से हटाया जाता है।"
+  },
+  {
+    q: "फ्यूज तार का कौन सा गुण यह सुनिश्चित करता है कि अधिक धारा बहने पर वह शीघ्र पिघल जाएगा?",
+    options: ["उच्च गलनांक (High Melting Point)", "कम गलनांक (Low Melting Point)", "उच्च विशिष्ट ऊष्मा", "कम प्रतिरोध"],
+    ans: 1,
+    exp: "फ्यूज तार का गलनांक (Melting Point) कम और प्रतिरोध अधिक होता है, जिससे ओवरलोड होने पर यह तुरंत पिघलकर परिपथ तोड़ देता है।"
+  },
+  {
+    q: "फिटिंग कार्य में हैंड फाइल (Hand File) का उपयोग करते समय कौन सी क्रिया औजार सुरक्षा नियमों के पालन को दर्शाती है?",
+    options: ["टैंग (Tang) पर उचित हैंडल को मजबूती से लगाना", "बिना हैंडल के फाइल का उपयोग करना", "फाइल को हथौड़े की तरह इस्तेमाल करना", "फाइल के दांतों पर तेल लगाना"],
+    ans: 0,
+    exp: "नुकीले टैंग से हाथ को चोट लगने से बचाने के लिए उस पर उचित हैंडल मजबूती से लगाना अनिवार्य सुरक्षा नियम है।"
+  },
+  {
+    q: "एक तापमापी 37°C का पाठ्यांक दिखाता है। केल्विन में यह तापमान कितना होगा?",
+    options: ["273 K", "300 K", "310 K", "337 K"],
+    ans: 2,
+    exp: "K = °C + 273 = 37 + 273 = 310 K।"
+  },
+  {
+    q: "एक कार राजमार्ग पर चल रही है। उसका ओडोमीटर सुबह 8:00 बजे 180 km तथा 9:30 बजे 240 km की रीडिंग दिखा रहा है। कार की औसत चाल क्या है?",
+    options: ["40 km/h", "60 km/h", "45 km/h", "50 km/h"],
+    ans: 0,
+    exp: "तय की गई दूरी = 240 - 180 = 60 km; समय = 1.5 घंटे (3/2 hr)। औसत चाल = 60 / 1.5 = 40 km/h।"
+  },
+  {
+    q: "एक मैकेनिकल इंजीनियर को 45° का फ्लेंज जोड़ (Flange Joint) डिजाइन करना है। दो बेलनाकार पाइपों की प्रतिच्छेदन रेखा को सही ढंग से दर्शाने के लिए कौन सी विधि अपनाई जानी चाहिए?",
+    options: ["केवल फ्रंट व्यू बनाना", "केवल टॉप व्यू बनाना", "आइसोमेट्रिक स्केच बनाना", "ऑक्सिलरी व्यू (Auxiliary View) का उपयोग करना"],
+    ans: 3,
+    exp: "झुकी हुई या जटिल प्रतिच्छेदन सतहों का वास्तविक आकार और रेखा दर्शाने के लिए ऑक्सिलरी व्यू का उपयोग किया जाता है।"
+  },
+  {
+    q: "दो विद्यार्थी एक जैसे बक्सों को 10 मीटर दूरी तक ले जाते हैं। विद्यार्थी A इस पर 50 N का बल लगाता है और विद्यार्थी B इस पर 100 N का बल लगाता है। दोनों विद्यार्थियों द्वारा किए गए कार्य में अंतर क्या होगा?",
+    options: ["1000 J", "500 J", "1500 J", "50 J"],
+    ans: 1,
+    exp: "W1 = 50 × 10 = 500 J; W2 = 100 × 10 = 1000 J। अंतर = 1000 - 500 = 500 J।"
+  },
+  {
+    q: "एक प्रयोगशाला रिकॉर्ड में दो बिंदुओं के बीच की दूरी 0.004 km लिखी गई है। इसे SI मात्रक में कैसे लिखेंगे?",
+    options: ["4 m", "40 m", "0.4 m", "400 m"],
+    ans: 0,
+    exp: "दूरी का SI मात्रक मीटर (m) है। 0.004 × 1000 = 4 m।"
+  },
+  {
+    q: "कार्यशाला में किसी भी मशीन को चलाने से पहले सबसे महत्वपूर्ण सुरक्षा जांच कौन सी होनी चाहिए?",
+    options: ["उपयोग से पहले मशीन को सूखे कपड़े से पोंछना", "मशीन का रंग जांचना", "दीवार घड़ी का समय देखना", "मशीन में ढीले या क्षतिग्रस्त पुर्जों की जांच करना"],
+    ans: 3,
+    exp: "मशीन चालू करने से पहले ढीले या क्षतिग्रस्त पुर्जों की जांच करना दुर्घटनाओं को रोकने के लिए सबसे आवश्यक है।"
+  },
+  {
+    q: "भौतिकी (Physics) में कार्य की परिभाषा क्या होती है?",
+    options: ["किसी वस्तु पर केवल बल लगाना", "किसी वस्तु का स्थिर रहना", "जब कोई बल किसी वस्तु को बल की दिशा में विस्थापित करता है, तब कार्य होता है", "बिना बल लगाए वस्तु की गति बदलना"],
+    ans: 2,
+    exp: "कार्य (W) = बल × बल की दिशा में विस्थापन। यदि विस्थापन शून्य है, तो कार्य भी शून्य होगा।"
+  },
+  {
+    q: "एक कर्मचारी के हाथ को यांत्रिक कर्तन (Shearing) क्रिया से चोट का खतरा है। यह किस स्थिति को दर्शाता है?",
+    options: ["गर्म धातु की सतह को छूना", "घूमते हुए शाफ्ट में कपड़ों का उलझना", "मशीन के दो ब्लेड या सतहों के समानांतर (Parallel) चलने से कटने का खतरा", "बिजली के खुले तार को छूना"],
+    ans: 2,
+    exp: "जब दो सतहें या ब्लेड एक-दूसरे के समानांतर फिसलते हैं, तो उनके बीच आने वाले अंग के कटने को शियरिंग हैज़र्ड कहते हैं।"
+  },
+  {
+    q: "1200 kg द्रव्यमान की एक कार सीधे सड़क पर विराम से चलकर 10 m/s का वेग प्राप्त करती है। कार की गतिज ऊर्जा क्या होगी?",
+    options: ["12,000 J", "60,000 J", "1,20,000 J", "6,000 J"],
+    ans: 1,
+    exp: "KE = 1/2 mv² = 0.5 × 1200 × 10² = 600 × 100 = 60,000 J।"
+  },
+  {
+    q: "निम्नलिखित में से कौन सा कथन औसत वेग और उसके SI मात्रक का सही वर्णन करता है?",
+    options: ["कुल दूरी बटे कुल समय; km/h", "कुल विस्थापन बटे कुल समय; मीटर प्रति सेकंड (m/s)", "वेग में परिवर्तन की दर; m/s²", "कुल बल बटे द्रव्यमान; न्यूटन"],
+    ans: 1,
+    exp: "औसत वेग = कुल विस्थापन / कुल समय, और इसका SI मात्रक m/s है।"
+  },
+  {
+    q: "औद्योगिक क्षेत्र के पास मृदा प्रदूषण, घटती फसल उपज और कम सूक्ष्मजीव सक्रियता की समस्या को कौन सी समन्वित रणनीति सबसे अच्छी तरह हल करती है?",
+    options: ["पेड़ों की कटाई करना", "रासायनिक खादों का अंधाधुंध प्रयोग", "औद्योगिक अपशिष्ट (Waste) का उचित नियंत्रण और उपचार करना", "सिंचाई पूरी तरह बंद करना"],
+    ans: 2,
+    exp: "औद्योगिक कचरे के उचित उपचार और नियंत्रण से मिट्टी में जहरीले रसायनों का मिलना रुकता है।"
+  },
+  {
+    q: "एक इंजीनियरिंग कारखाने में मशीन से हुई चोट का आकलन करने के लिए फॉल्ट ट्री एनालिसिस (Fault Tree Analysis) का उपयोग किया जाता है। सबसे पहले कौन सा चरण करना चाहिए?",
+    options: ["सभी कर्मचारियों को नौकरी से निकालना", "चोट को दर्शाने वाली शीर्ष घटना (Top Event) को परिभाषित करना", "नई मशीन खरीदना", "बिजली का बिल जांचना"],
+    ans: 1,
+    exp: "Fault Tree Analysis एक टॉप-डाउन विधि है, जिसमें सबसे पहले मुख्य दुर्घटना या शीर्ष घटना (Top Event) को परिभाषित किया जाता है।"
+  },
+  {
+    q: "यांत्रिक कार्यशाला में उलझने के खतरे (Entanglement Hazard) से क्या तात्पर्य है?",
+    options: ["फर्श पर तेल गिरने से फिसलना", "ढीले कपड़ों, गहनों या लंबे बालों का घूमते हुए मशीन शाफ्ट में फंस जाना", "तेज आवाज से कानों को नुकसान होना", "वेल्डिंग की रोशनी से आंखों में जलन होना"],
+    ans: 1,
+    exp: "घूमते हुए पुर्जों या शाफ्ट में ढीले कपड़ों या बालों के फंसने के खतरे को Entanglement Hazard कहते हैं।"
+  },
+  {
+    q: "इंजीनियरिंग ड्राइंग में ऐसे छिपे हुए किनारों को दर्शाने के लिए जो सीधे दिखाई नहीं देते, किस रेखा का उपयोग किया जाता है?",
+    options: ["निरंतर मोटी रेखा (Continuous Thick Line)", "केंद्र रेखा (Center Line)", "डैश पतली रेखा (Dashed Thin Line)", "विमा रेखा (Dimension Line)"],
+    ans: 2,
+    exp: "अदृश्य या छिपे हुए किनारों (Hidden Edges) को दर्शाने के लिए डैश पतली रेखा (Dashed Thin Line) का प्रयोग होता है।"
+  },
+  {
+    q: "निम्नलिखित में से किस स्थिति में रासायनिक ऊर्जा, यांत्रिक ऊर्जा में परिवर्तित हो रही है?",
+    options: ["बैटरी से बल्ब जलना", "सौर पैनल से बिजली बनना", "भोजन से प्राप्त ऊर्जा द्वारा किसी व्यक्ति का दौड़ना", "पानी का गर्म होना"],
+    ans: 2,
+    exp: "भोजन में संचित रासायनिक ऊर्जा शरीर में पेशीय/यांत्रिक ऊर्जा (दौड़ने की गतिज ऊर्जा) में बदलती है।"
+  },
+  {
+    q: "पृथ्वी के वायुमंडल का सबसे बड़ा भाग किस गैस का है?",
+    options: ["ऑक्सीजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन", "आर्गन"],
+    ans: 2,
+    exp: "वायुमंडल में नाइट्रोजन गैस सबसे अधिक लगभग 78% पाई जाती है।"
+  },
+  {
+    q: "ई-कचरे (E-waste) के अनुचित निपटान की मुख्य पर्यावरणीय चिंता क्या है?",
+    options: ["यह बहुत जल्दी पानी में घुल जाता है", "मृदा और जल में लेड, कैडमियम जैसी विषैली भारी धातुओं का मिलना", "इससे मिट्टी की उर्वरता बढ़ती है", "यह पूरी तरह जैव-निम्नीकरणीय (Biodegradable) है"],
+    ans: 1,
+    exp: "इलेक्ट्रॉनिक कचरे में मौजूद लेड, मरकरी और कैडमियम मिट्टी और भूजल को विषाक्त बना देते हैं।"
+  },
+  {
+    q: "इंजीनियरिंग ड्राइंग में ब्यूरो ऑफ इंडियन स्टैंडर्ड (BIS) ड्राइंग मानक की आवश्यक विशेषता कौन सी है?",
+    options: ["रंगीन पेंसिल का अनिवार्य उपयोग", "बिना माप के चित्र बनाना", "मानक टाइटल ब्लॉक (Title Block) और प्रोजेक्शन सिंबल (First/Third Angle) का होना", "किसी भी आकार का मार्जिन छोड़ना"],
+    ans: 2,
+    exp: "BIS मानकों के अनुसार प्रत्येक ड्राइंग शीट के निचले दाएं कोने में टाइटल ब्लॉक और प्रोजेक्शन सिंबल होना आवश्यक है।"
+  },
+  {
+    q: "विद्यालय के प्रयोगों में प्रयुक्त प्रयोगशाला तापमापी (Laboratory Thermometer) का सामान्य तापमान परास (Range) कितना होता है?",
+    options: ["35°C से 42°C", "-10°C से 110°C", "0°C से 50°C", "-50°C से 50°C"],
+    ans: 1,
+    exp: "प्रयोगशाला थर्मामीटर की सामान्य रेंज -10°C से 110°C तक होती है।"
+  },
+  {
+    q: "एक लोलक 24 दोलन पूरे करने में 60 सेकंड का समय लेता है। इसकी लंबाई बढ़ाने पर उतने ही दोलनों में 72 सेकंड लग रहे हैं। अब इसका आवर्तकाल क्या होगा?",
+    options: ["2.5 सेकंड", "3 सेकंड", "2 सेकंड", "4 सेकंड"],
+    ans: 1,
+    exp: "नया आवर्तकाल (T) = कुल समय / दोलनों की संख्या = 72 / 24 = 3 सेकंड।"
+  },
+  {
+    q: "एक धावक 200 मीटर के वृत्ताकार ट्रैक का एक चक्कर 50 सेकंड में पूरा करता है। धावक की औसत चाल बताएं।",
+    options: ["4 m/s", "5 m/s", "2.5 m/s", "10 m/s"],
+    ans: 0,
+    exp: "औसत चाल = कुल दूरी / कुल समय = 200 / 50 = 4 m/s।"
+  },
+  {
+    q: "पानी के एक नमूने को 15°C से 35°C तक गर्म किया गया। केल्विन पैमाने में तापमान का अंतर कितना होगा?",
+    options: ["29 K", "20 K", "25 K", "50 K"],
+    ans: 1,
+    exp: "तापमान का अंतर सेल्सियस और केल्विन दोनों पैमानों पर समान रहता है: 35 - 15 = 20 K।"
+  },
+  {
+    q: "मल्टी-व्यू ड्राइंग (Multi-view Drawing) का मुख्य उद्देश्य क्या होता है?",
+    options: ["वस्तु को केवल एक कोण से दिखाना", "ड्राइंग को रंगीन बनाना", "वस्तु की विभिन्न भुजाओं (Front, Top, Side) को स्पष्ट रूप से दर्शाना", "वस्तु का वजन मापना"],
+    ans: 2,
+    exp: "मल्टी-व्यू ऑर्थोग्राफिक ड्राइंग द्वारा किसी 3D वस्तु के सभी पहलुओं और विमाओं को सटीकता से दिखाया जाता है।"
+  },
+  {
+    q: "एक कंप्यूटर नेटवर्क में ईथरनेट (Ethernet) केबल का मुख्य उपयोग क्या है?",
+    options: ["कंप्यूटर को ठंडा रखने के लिए", "वायर्ड लोकल एरिया नेटवर्क (LAN) के माध्यम से उपकरणों को जोड़ने के लिए", "प्रिंटर में स्याही भरने के लिए", "मॉनिटर की चमक बढ़ाने के लिए"],
+    ans: 1,
+    exp: "ईथरनेट केबल का उपयोग वायर्ड LAN नेटवर्क में कंप्यूटर, राउटर और स्विच को जोड़ने के लिए किया जाता है।"
+  },
+  {
+    q: "एक इंजीनियर को एक यांत्रिक पुर्जे का सामने का दृश्य (Front View) बनाना है, जिसमें एक आयताकार आधार, उसमें एक ऊर्ध्वाधर वृत्ताकार छेद और ऊपर एक त्रिभुजाकार प्रिज्म लगा है। फ्रंट व्यू में बाहरी रूप से क्या दिखाई देगा?",
+    options: ["केवल एक वृत्त", "आयताकार आधार के ऊपर त्रिभुजाकार आकृति", "केवल एक वर्ग", "षट्भुज आकृति"],
+    ans: 1,
+    exp: "सामने से देखने पर आधार एक आयत (Rectangle) और ऊपरी प्रिज्म एक त्रिभुज (Triangle) के रूप में दिखाई देगा।"
+  },
+  {
+    q: "एक स्प्रेडशीट में कुछ सेल चुनकर Ctrl + C किया गया और किसी दूसरी वर्कशीट में जाकर Ctrl + V दबाने से क्या होगा?",
+    options: ["मूल सेल डिलीट हो जाएंगे", "चुने गए सेल नई वर्कशीट में कॉपी हो जाएंगे", "वर्कशीट बंद हो जाएगी", "सभी सेल का डेटा शून्य हो जाएगा"],
+    ans: 1,
+    exp: "Ctrl + C से डेटा कॉपी होता है और Ctrl + V से नई वर्कशीट में पेस्ट (कॉपी) हो जाता है।"
+  },
+  {
+    q: "यदि कोई साइकिल सवार 25 km/h की एकसमान चाल से चल रहा है, तो वह 4 घंटे में कितनी दूरी तय करेगा?",
+    options: ["75 km", "100 km", "125 km", "50 km"],
+    ans: 1,
+    exp: "दूरी = चाल × समय = 25 × 4 = 100 km।"
+  },
+  {
+    q: "टच जेस्चर (Touch Gesture) उपयोगकर्ता को क्या करने की सुविधा देता है?",
+    options: ["केवल आवाज से कंप्यूटर बंद करने की", "उंगलियों की गति से स्क्रीन पर क्रियाएं (जैसे स्क्रॉल, ज़ूम, स्वाइप) करने की", "बिना बिजली के कंप्यूटर चलाने की", "हार्डवेयर बदलने की"],
+    ans: 1,
+    exp: "टच जेस्चर टचस्क्रीन या ट्रैकपैड पर उंगलियों की गति से नेविगेट और नियंत्रित करने की सुविधा देता है।"
+  },
+  {
+    q: "ट्रैक के शीर्ष पर एक रोलर कोस्टर की स्थितिज ऊर्जा अधिकतम होती है; नीचे उतरते समय उसकी चाल बढ़ती है। इस दौरान कुल ऊर्जा किस नियम के कारण स्थिर रहती है?",
+    options: ["न्यूटन का तीसरा नियम", "ओम का नियम", "ऊर्जा संरक्षण का नियम", "आर्किमिडीज का सिद्धांत"],
+    ans: 2,
+    exp: "ऊर्जा संरक्षण के नियम के अनुसार ऊर्जा को न तो उत्पन्न किया जा सकता है और न ही नष्ट; स्थितिज ऊर्जा गतिज ऊर्जा में बदलती है।"
+  },
+  {
+    q: "कार्यशाला में प्राथमिक उपचार बॉक्स (First Aid Box) को कहाँ रखा जाना चाहिए?",
+    options: ["ताले में बंद अलमारी के अंदर", "आसानी से दिखाई देने वाले और तुरंत सुलभ स्थान पर", "कार्यशाला के बाहर मुख्य द्वार पर", "भारी मशीनों के पीछे"],
+    ans: 1,
+    exp: "आपातकालीन स्थिति में तुरंत उपचार के लिए फर्स्ट एड बॉक्स स्पष्ट रूप से दिखाई देने वाले और सुलभ स्थान पर होना चाहिए।"
+  },
+  {
+    q: "निम्नलिखित में से कौन सा नवीकरणीय ऊर्जा (Renewable Energy) का एक स्रोत है?",
+    options: ["कोयला", "पेट्रोलियम", "सौर ऊर्जा (Solar Energy)", "प्राकृतिक गैस"],
+    ans: 2,
+    exp: "सौर ऊर्जा प्राकृतिक रूप से निरंतर उपलब्ध रहने वाला नवीकरणीय ऊर्जा स्रोत है।"
+  },
+  {
+    q: "असेंबली ड्राइंग में साइड व्यू (Side View) का उपयोग मुख्य रूप से क्यों किया जाता है?",
+    options: ["ड्राइंग शीट भरने के लिए", "छिपे हुए और ओवरलैप होने वाले हिस्सों तथा गहराई को स्पष्ट रूप से दिखाने के लिए", "केवल रंग भरने के लिए", "वस्तु की कीमत लिखने के लिए"],
+    ans: 1,
+    exp: "साइड व्यू से वस्तु की गहराई (Depth) और फ्रंट व्यू में ओवरलैप होने वाले भागों की स्पष्ट स्थिति पता चलती है।"
+  }
+];
+
+let currentQ = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let visited = new Array(questions.length).fill(false);
+let timeLeft = 40 * 60; // 40 minutes
+let timerInterval;
+
+function initQuiz() {
+  renderPalette();
+  loadQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    let mins = Math.floor(timeLeft / 60);
+    let secs = timeLeft % 60;
+    document.getElementById('timer').textContent = 
+      `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+    }
+  }, 1000);
+}
+
+function loadQuestion(index) {
+  currentQ = index;
+  visited[index] = true;
+  const qObj = questions[index];
+  document.getElementById('q-number').textContent = `प्रश्न ${index + 1} / ${questions.length}`;
+  document.getElementById('q-text').textContent = `${index + 1}. ${qObj.q}`;
+
+  const optContainer = document.getElementById('options-list');
+  optContainer.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+
+  qObj.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (userAnswers[index] === i ? ' selected' : '');
+    div.onclick = () => selectOption(i);
+    div.innerHTML = `<div class="opt-circle">${labels[i]}</div><div>${opt}</div>`;
+    optContainer.appendChild(div);
+  });
+
+  document.getElementById('prev-btn').disabled = index === 0;
+  document.getElementById('next-btn').textContent = index === questions.length - 1 ? 'Save' : 'Save & Next ➡';
+  updatePalette();
+}
+
+function selectOption(optIndex) {
+  userAnswers[currentQ] = optIndex;
+  loadQuestion(currentQ);
+}
+
+function clearResponse() {
+  userAnswers[currentQ] = null;
+  loadQuestion(currentQ);
+}
+
+function prevQ() {
+  if (currentQ > 0) loadQuestion(currentQ - 1);
+}
+
+function nextQ() {
+  if (currentQ < questions.length - 1) loadQuestion(currentQ + 1);
+}
+
+function renderPalette() {
+  const palette = document.getElementById('palette-list');
+  palette.innerHTML = '';
+  questions.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'p-btn';
+    btn.id = `p-btn-${i}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => {
+      loadQuestion(i);
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    };
+    palette.appendChild(btn);
+  });
+}
+
+function updatePalette() {
+  questions.forEach((_, i) => {
+    const btn = document.getElementById(`p-btn-${i}`);
+    btn.className = 'p-btn';
+    if (i === currentQ) btn.classList.add('active');
+    if (userAnswers[i] !== null) {
+      btn.classList.add('answered');
+    } else if (visited[i]) {
+      btn.classList.add('visited');
+    }
+  });
+  const activeBtn = document.getElementById(`p-btn-${currentQ}`);
+  if (activeBtn) {
+    activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+
+function confirmSubmit() {
+  const attempted = userAnswers.filter(a => a !== null).length;
+  if (confirm(`आपने 45 में से ${attempted} प्रश्नों के उत्तर दिए हैं। क्या आप टेस्ट सबमिट करना चाहते हैं?`)) {
+    submitTest();
+  }
+}
+
+function submitTest() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('palette-drawer').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'block';
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+
+  questions.forEach((qObj, i) => {
+    const uAns = userAnswers[i];
+    let statusText = '';
+    if (uAns === null) {
+      unattempted++;
+      statusText = '<span style="color:var(--warning);font-weight:700;">अनुत्तरित (0)</span>';
+    } else if (uAns === qObj.ans) {
+      correct++;
+      statusText = '<span style="color:var(--success);font-weight:700;">सही (+1)</span>';
+    } else {
+      wrong++;
+      statusText = '<span style="color:var(--danger);font-weight:700;">गलत (-0.33)</span>';
+    }
+
+    const revCard = document.createElement('div');
+    revCard.className = 'review-item';
+    let optsHtml = '';
+    qObj.options.forEach((opt, idx) => {
+      let cls = 'review-opt';
+      if (idx === qObj.ans) cls += ' rev-correct';
+      else if (idx === uAns && uAns !== qObj.ans) cls += ' rev-wrong';
+      optsHtml += `<div class="${cls}"><strong>(${labels[idx]})</strong> ${opt}</div>`;
+    });
+
+    revCard.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+        <strong>प्रश्न ${i + 1}</strong>
+        ${statusText}
+      </div>
+      <div style="font-weight:600;margin-bottom:8px;">${qObj.q}</div>
+      ${optsHtml}
+      <div class="exp-box"><strong>व्याख्या:</strong> ${qObj.exp}</div>
+    `;
+    reviewList.appendChild(revCard);
+  });
+
+  const finalScore = (correct - (wrong / 3)).toFixed(2);
+  document.getElementById('res-score').textContent = finalScore;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-unattempted').textContent = unattempted;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+}
+
+initQuiz();
+</script>
+</body>
+</html>
