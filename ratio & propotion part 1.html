@@ -1,0 +1,497 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspire Coaching Centre - Ratio & Proportion MCQ Test</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --border: #e2e8f0;
+    --option-bg: #f8fafc;
+    --option-selected: #dbeafe;
+    --option-border-selected: #2563eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --grey: #94a3b8;
+  }
+
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --border: #334155;
+    --option-bg: #0f172a;
+    --option-selected: #1e3a8a;
+    --option-border-selected: #60a5fa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 12px; transition: 0.2s; }
+
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: rgba(100, 116, 139, 0.08);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 0;
+    text-transform: uppercase;
+  }
+
+  .container { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
+
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(37,99,235,0.4);
+  }
+  .brand-text h1 { font-size: 1.05rem; line-height: 1.2; }
+  .brand-text p { font-size: 0.78rem; color: var(--muted); }
+
+  .header-controls { display: flex; align-items: center; gap: 10px; }
+  .timer {
+    background: #fef2f2; color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 6px 12px; border-radius: 8px;
+    font-weight: 700; font-size: 0.95rem;
+  }
+  body.dark .timer { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
+
+  .theme-btn {
+    background: var(--option-bg); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px;
+    cursor: pointer; font-weight: 600; font-size: 0.85rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .q-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; color: var(--muted);
+    margin-bottom: 10px; border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 16px; line-height: 1.5; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    background: var(--option-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    transition: 0.15s;
+    font-size: 0.98rem;
+  }
+  .option:hover { border-color: var(--primary); }
+  .option.selected {
+    background: var(--option-selected);
+    border-color: var(--option-border-selected);
+    font-weight: 600;
+  }
+  .opt-label {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 700; flex-shrink: 0;
+  }
+  .option.selected .opt-label { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .actions {
+    display: flex; justify-content: space-between; flex-wrap: wrap;
+    gap: 10px; margin-top: 18px;
+  }
+  .btn {
+    padding: 10px 16px; border: none; border-radius: 8px;
+    font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    transition: 0.15s;
+  }
+  .btn-back { background: #64748b; color: #fff; }
+  .btn-clear { background: #f59e0b; color: #fff; }
+  .btn-next { background: var(--primary); color: #fff; }
+  .btn-submit { background: var(--green); color: #fff; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .palette-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+  .palette-legend { display: flex; gap: 14px; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 8px;
+  }
+  .p-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; font-weight: 700; font-size: 0.82rem;
+    cursor: pointer; background: var(--grey); color: #fff;
+  }
+  .p-btn.attempted { background: var(--green); }
+  .p-btn.current { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+  .hidden { display: none; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px; margin: 16px 0;
+  }
+  .stat-box {
+    background: var(--option-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .stat-box h3 { font-size: 1.4rem; margin-bottom: 2px; }
+  .stat-box p { font-size: 0.8rem; color: var(--muted); }
+
+  .save-status {
+    margin: 10px 0 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  body.dark .save-status {
+    background: #052e16;
+    color: #86efac;
+    border-color: #14532d;
+  }
+
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--option-bg);
+  }
+  .review-item.correct { border-left: 5px solid var(--green); }
+  .review-item.wrong { border-left: 5px solid var(--red); }
+  .review-item.skipped { border-left: 5px solid var(--grey); }
+  .rev-status { font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="watermark">Aspire Coaching Centre</div>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="logo-badge">ACC</div>
+      <div class="brand-text">
+        <h1>Aspire Coaching Centre</h1>
+        <p>अनुपात और समानुपात (Ratio &amp; Proportion) • 49 Questions • -1/3 Negative Marking</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="timer" id="timer">40:00</div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+  </header>
+
+  <!-- Quiz View -->
+  <div id="quizView">
+    <div class="card">
+      <div class="q-meta">
+        <span id="qCounter">Question 1 of 49</span>
+        <span>+1 Sahi | -0.33 Galat</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+
+      <div class="actions">
+        <button class="btn btn-back" id="backBtn" onclick="prevQuestion()">⬅ Back</button>
+        <button class="btn btn-clear" onclick="clearResponse()">Clear Response</button>
+        <div>
+          <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()">Next ➡</button>
+          <button class="btn btn-submit hidden" id="submitBtn" onclick="submitTest()">Submit Test</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="palette-title">Question Palette</div>
+      <div class="palette-legend">
+        <span><i class="dot" style="background: var(--green);"></i>Attempted</span>
+        <span><i class="dot" style="background: var(--grey);"></i>Unattempted</span>
+      </div>
+      <div class="palette" id="palette"></div>
+    </div>
+  </div>
+
+  <!-- Result View -->
+  <div id="resultView" class="hidden">
+    <div class="card">
+      <h2>📊 Test Result Analysis</h2>
+      <div class="save-status hidden" id="saveStatus"></div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <button class="btn btn-next" onclick="location.reload()">Restart Test</button>
+    </div>
+    <div class="card">
+      <h3>Detailed Question Breakdown</h3>
+      <div id="reviewContainer" style="margin-top: 12px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { q: "1. निम्नलिखित में से कौन-सा अनुपात, 3 : 2 के समतुल्य है?", o: ["53 : 38", "52 : 34", "51 : 37", "54 : 36"], a: 3 },
+  { q: "2. निम्नलिखित में से कौन-सा अनुपात 5 : 3 के बराबर है?", o: ["125 : 85", "50 : 30", "48 : 33", "53 : 31"], a: 1 },
+  { q: "3. यदि 3A = 4B = 8C है, तो A : B : C क्या है?", o: ["6 : 3 : 8", "8 : 6 : 3", "8 : 4 : 3", "6 : 8 : 3"], a: 1 },
+  { q: "4. यदि α : β = 15 : 22 तथा β : γ = 12 : 13 है, तो α : β : γ = ?", o: ["90 : 143 : 132", "45 : 66 : 143", "90 : 66 : 143", "90 : 132 : 143"], a: 3 },
+  { q: "5. यदि a : b = 1 : 3, b : c = 5 : 7 और c : d = 9 : 5 है, तो a : b : c : d का मान कितना होगा?", o: ["15 : 75 : 105 : 35", "5 : 75 : 105 : 35", "15 : 45 : 63 : 35", "25 : 75 : 105 : 45"], a: 2 },
+  { q: "6. यदि A : B = 2 : 3, B : C = 4 : 3 तथा C : D = 6 : 7 है, तो A : B : C : D है:", o: ["16 : 24 : 16 : 21", "16 : 24 : 18 : 21", "14 : 24 : 18 : 21", "16 : 22 : 18 : 21"], a: 1 },
+  { q: "7. यदि A : B = 1 : 3, B : C = 4 : 3 तथा C : D = 6 : 7 है, तो A : B : C : D है:", o: ["8 : 24 : 18 : 21", "6 : 24 : 18 : 21", "8 : 24 : 16 : 21", "8 : 22 : 18 : 21"], a: 0 },
+  { q: "8. यदि p : q : r = 13 : 5 : 14 और r : s = 42 : 3 है, तो p : q : r : s का मान कितना होगा?", o: ["39 : 15 : 42 : 3", "40 : 19 : 48 : 9", "36 : 19 : 45 : 4", "41 : 22 : 45 : 8"], a: 0 },
+  { q: "9. यदि a : b : c = 3 : 4 : 5 और 2a - 3b + 4c = 56 है, तो c का मान है:", o: ["20", "22", "21", "24"], a: 0 },
+  { q: "10. यदि (x + y) : (y + z) : (z + x) = 6 : 7 : 8 और x + y + z = 14 है, तो z का मान ज्ञात कीजिए।", o: ["8", "6", "5", "7"], a: 1 },
+  { q: "11. यदि a : b = 2 : 3 है, तो (7a³ - 2b³) : (b³ - a³) = ?", o: ["2 : 19", "3 : 11", "13 : 6", "3 : 14"], a: 0 },
+  { q: "12. यदि x / y = 18 / 2 है, तो (x² + y²) / (x² - y²) ज्ञात कीजिए।", o: ["47/30", "37/40", "31/40", "41/40"], a: 3 },
+  { q: "13. यदि x : y = 9 : 11 है, तो ((x+1)/(y+1)) / ((x²-1)/(y²-1)) का मान ज्ञात कीजिए।", o: ["(11k-1)/(3k+1)", "(7k-1)/(3k-1)", "(11k-1)/(9k-1)", "(11k-1)/(3k-1)"], a: 3 },
+  { q: "14. यदि m : f = 16 : 3 है, तो (3m - 16f) / (3m + 16f) का मान ज्ञात कीजिए।", o: ["0", "233/249", "253/247", "253/249"], a: 0 },
+  { q: "15. यदि a : b = p : q = 3 : 7 है, तो (2a + 3p) / (2b + 3q) का मान क्या होगा?", o: ["3/7", "4/9", "6/11", "2/5"], a: 0 },
+  { q: "16. 20 घंटे और 7 दिन का अनुपात निम्नलिखित में से किसके समतुल्य है?", o: ["20 : 7", "4 : 43", "5 : 42", "2 : 47"], a: 2 },
+  { q: "17. एक स्कूल में 9,632 विद्यार्थी हैं तथा स्कूल में लड़कों और लड़कियों की संख्या का अनुपात 17 : 11 है, तो स्कूल में लड़कों की संख्या ज्ञात कीजिए।", o: ["5,848", "5,831", "5,851", "5,828"], a: 0 },
+  { q: "18. एक CAT परीक्षा में 6,200 उम्मीदवार उपस्थित हुए और विद्यालय में लड़कों का लड़कियों से अनुपात 23 : 39 है। CAT परीक्षा में उपस्थित होने वाले लड़कों की संख्या ज्ञात कीजिए।", o: ["2,300", "2,304", "2,306", "2,293"], a: 0 },
+  { q: "19. एक थैले में हरी गेंदों और लाल गेंदों की संख्या का अनुपात 8 : 7 है। यदि कुल 105 गेंदें हैं, तो कितनी गेंदें लाल हैं?", o: ["32", "49", "56", "63"], a: 1 },
+  { q: "20. एक विद्यालय में 2664 विद्यार्थी हैं तथा विद्यालय में लड़कों और लड़कियों का अनुपात 41 : 31 है, तो विद्यालय में लड़कों की संख्या ज्ञात कीजिए।", o: ["1499", "1509", "1515", "1517"], a: 3 },
+  { q: "21. एक रेसिपी के अनुसार, आटे के हर 4 हिस्सों के लिए चीनी के 3 हिस्से चाहिए होते हैं। यदि कोई बेकर 12 कप चीनी का इस्तेमाल करता है, तो उसी अनुपात को बनाए रखने के लिए उसे कितने कप आटे का इस्तेमाल करना होगा?", o: ["16", "15", "18", "14"], a: 0 },
+  { q: "22. यदि ₹ 2400 को A और B के बीच 7 : 5 के अनुपात में वितरित किया जाता है, तो A का हिस्सा कितना होगा?", o: ["₹1400", "₹1600", "₹1300", "₹1000"], a: 0 },
+  { q: "23. एक स्कूल में खेलों में भाग लेने वाली लड़कियों और लड़कों की संख्या का अनुपात 1 : 5 है। यदि लड़कियों की संख्या 247 है, तो खेलों में भाग लेने वाले लड़कों की संख्या ज्ञात कीजिए।", o: ["1210", "1235", "1265", "1255"], a: 1 },
+  { q: "24. पीतल में तांबे और जिंक का अनुपात 13 : 7 है। 100 किग्रा पीतल में जिंक की कितनी मात्रा होगी।", o: ["35 किग्रा", "14 किग्रा", "42 किग्रा", "70 किग्रा"], a: 0 },
+  { q: "25. एक फल की टोकरी में, सेबों की तुलना में दोगुने संतरे हैं। यदि टोकरी में कुल 36 फल हैं तो उसमें कितने संतरे हैं?", o: ["18", "30", "24", "12"], a: 2 },
+  { q: "26. यदि A और B की आयु का अनुपात 3 : 5 है, B और C की आयु का अनुपात 2 : 3 है तथा C और D की आयु का अनुपात 3 : 4 है, तो A और D की आयु का अनुपात ज्ञात कीजिए।", o: ["5 : 11", "3 : 13", "7 : 10", "3 : 10"], a: 3 },
+  { q: "27. किसी संख्या में 25% की वृद्धि करने पर वह एक ऐसी संख्या के बराबर हो जाती है जो तीसरी संख्या से 20% कम है। पहली संख्या और तीसरी संख्या का अनुपात ज्ञात कीजिए।", o: ["9 : 16", "25 : 36", "16 : 25", "27 : 38"], a: 2 },
+  { q: "28. यदि A का 15%, B के 20% के बराबर है तथा B का 10%, C के 25% के बराबर है, तो A : B : C का अनुपात क्या है?", o: ["8 : 7 : 6", "20 : 15 : 6", "12 : 9 : 7", "22 : 17 : 11"], a: 1 },
+  { q: "29. तीन संख्याओं का अनुपात 3 : 5 : 7 है। यदि सबसे बड़ी और सबसे छोटी संख्या का योग 60 है, तो तीनों संख्याओं का योग क्या है?", o: ["90", "70", "100", "120"], a: 0 },
+  { q: "30. दो संख्याओं के बीच अंतर 46 है और उनका अनुपात 5 : 3 है। छोटी संख्या क्या होगी।", o: ["36", "63", "46", "69"], a: 3 },
+  { q: "31. दो संख्याएँ 7 : 5 के अनुपात में है। यदि उनका धनात्मक अंतर 360 है, तो उनके बीच बड़ी संख्या क्या है?", o: ["1260", "1040", "900", "1500"], a: 0 },
+  { q: "32. एक राशि को दो दोस्तों के बीच 4 : 7 के अनुपात में विभाजित किया गया है। यदि दूसरे हिस्से की राशि पहले हिस्से से ₹6 अधिक है, तो दोनों दोस्तों के बीच राशि का अंतर कितना है।", o: ["₹2", "₹6", "₹4", "₹3"], a: 1 },
+  { q: "33. 1 : 2 : 3 का व्युत्क्रमानुपाती अनुपात है।", o: ["3 : 2 : 1", "2 : 3 : 6", "2 : 1 : 3", "6 : 3 : 2"], a: 3 },
+  { q: "34. 45 : 75, 3 : 5, 51 : 68 और 256 : 81 का यौगिक अनुपात क्या है?", o: ["64/75", "128/75", "75/32", "32/45"], a: 1 },
+  { q: "35. इनमें से कौन सा अनुपात सबसे बड़ा है?", o: ["43 : 76", "30 : 74", "22 : 61", "38 : 51"], a: 3 },
+  { q: "36. निम्नलिखित में से कौन-सा अनुपात सबसे छोटा है?", o: ["21 : 59", "12 : 33", "24 : 37", "26 : 52"], a: 0 },
+  { q: "37. चार कक्षाओं में लड़कों और लड़कियों का अनुपात क्रमशः 4 : 5, 3 : 2, 6 : 5 और 5 : 6 है। किस कक्षा में लड़कों का अनुपात अधिक है?", o: ["द्वितीय कक्षा (3 : 2)", "तृतीय कक्षा (6 : 5)", "प्रथम कक्षा (4 : 5)", "चौथी कक्षा (5 : 6)"], a: 0 },
+  { q: "38. ज्वार और चने के बाजार मूल्य का अनुपात 2 : 5 है तथा एक परिवार में उपभोग की गई उनकी मात्रा का अनुपात 4 : 7 है। ज्वार और चने के व्यय का अनुपात ज्ञात कीजिए।", o: ["9 : 36", "1 : 2", "8 : 35", "37 : 10"], a: 2 },
+  { q: "39. चना और मटर के बाजार मूल्य का अनुपात 2 : 5 है और एक परिवार द्वारा उपभोग की गई मात्रा का अनुपात 4 : 3 है। चना और मटर पर किए गए व्यय का अनुपात ज्ञात कीजिए।", o: ["9 : 16", "3 : 4", "8 : 15", "17 : 10"], a: 2 },
+  { q: "40. लेमन कैंडी और स्ट्रॉबेरी कैंडी की प्रति इकाई कीमत का अनुपात 4 : 14 है, और एक परिवार मात्रा के अनुसार इनका उपभोग 23 : 2 के अनुपात में करता है। स्ट्रॉबेरी कैंडी और लेमन कैंडी पर व्यय का अनुपात ज्ञात कीजिए।", o: ["7 : 24", "8 : 26", "10 : 24", "7 : 23"], a: 3 },
+  { q: "41. लेमन चॉकलेट और स्ट्रॉबेरी चॉकलेट की इकाई कीमतों का अनुपात 28 : 26 है और एक परिवार इनका उपभोग मात्रा के आधार पर 15 : 14 के अनुपात में करता है। स्ट्रॉबेरी चॉकलेट पर व्यय और लेमन चॉकलेट पर व्यय का अनुपात ज्ञात कीजिए।", o: ["15 : 17", "10 : 21", "12 : 21", "13 : 15"], a: 3 },
+  { q: "42. मानचित्र पर दो बिंदुओं के बीच की दूरी 4 सेमी है। मानचित्र का स्केल 1 : 829483 है। इन दोनों बिंदुओं के बीच वास्तविक दूरी (किमी में) क्या है? (अपने उत्तर को दो दशमलव स्थान तक पूर्णांकित करें)", o: ["38.85", "33.63", "30.25", "33.18"], a: 3 },
+  { q: "43. P, Q और R प्रकार के प्रत्येक वस्तु की कीमत क्रमशः ₹280, ₹180 और ₹115 है। रोहित प्रत्येक प्रकार की वस्तु 4 : 2 : 7 के अनुपात में ₹6,855 में खरीदता है। उसने Q प्रकार के कितनी वस्तुएँ खरीदी ?", o: ["12", "6", "14", "3"], a: 1 },
+  { q: "44. P, Q और R प्रकार के प्रत्येक वस्तु की कीमत क्रमशः ₹280, ₹180 और ₹115 है। रानू प्रत्येक प्रकार की वस्तुएँ 4 : 4 : 3 के अनुपात में ₹6,555 में खरीदता है। उसने Q प्रकार के कितनी वस्तुएँ खरीदी ?", o: ["9", "12", "20", "18"], a: 1 },
+  { q: "45. P, Q और R प्रकार की वस्तुओं की कीमतें क्रमशः ₹280, ₹180 और ₹105 है। गोविंद ने तीनों प्रकार की वस्तुओं 3 : 4 : 7 के अनुपात में कुल ₹6,885 में खरीदी। उसने Q प्रकार की कितनी वस्तुएँ खरीदी?", o: ["9", "20", "18", "12"], a: 3 },
+  { q: "46. P, Q और R प्रकार की प्रत्येक वस्तु की कीमतें क्रमशः ₹280, ₹180 और ₹110 है। शानू प्रत्येक प्रकार की वस्तु 3 : 2 : 5 के अनुपात में कुल ₹7000 में खरीदता है। उसने Q प्रकार की कितनी वस्तु खरीदी?", o: ["10", "6", "8", "4"], a: 2 },
+  { q: "47. एक शिक्षक को 300 विद्यार्थियों को तीन समूहों में इस प्रकार विभाजित करना है कि दूसरे और तीसरे समूह में विद्यार्थियों का अनुपात 3 : 7 हो तथा पहले और तीसरे समूह में विद्यार्थियों का अनुपात 2 : 7 हो। निम्नलिखित में से दूसरे समूह में विद्यार्थियों की सही संख्या कौन-सी है?", o: ["88", "72", "75", "64"], a: 2 },
+  { q: "48. एक कक्षा के दो सेक्शन A और B में लड़कों तथा लड़कियों का अनुपात समान है। सेक्शन A में 36 लड़के और 24 लड़कियाँ हैं। यदि सेक्शन B में 28 लड़कियाँ हैं, तो उस सेक्शन में कितने लड़के हैं?", o: ["48", "40", "45", "42"], a: 3 },
+  { q: "49. एक बटुए में सोने, चाँदी और कांस्य के टोकन हैं। इसमें सोने और चाँदी के टोकनों का अनुपात 5 : 17 था, जबकि कांस्य और सोने के टोकनों का अनुपात 18 : 19 था। कांस्य और चाँदी के टोकनों का अनुपात क्या था?", o: ["98 : 328", "93 : 327", "90 : 323", "95 : 330"], a: 2 }
+];
+
+// Yahan apna Aspire App ka Firebase Realtime Database URL daalein
+const FIREBASE_DB_URL = "https://AAPKA-DATABASE-NAME.firebaseio.com/test_results.json";
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let timeLeft = 40 * 60; // 40 minutes
+let timerInterval;
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+      return;
+    }
+    timeLeft--;
+    const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const secs = String(timeLeft % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+}
+
+function renderPalette() {
+  const palette = document.getElementById('palette');
+  palette.innerHTML = '';
+  questions.forEach((_, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'p-btn';
+    if (answers[idx] !== null) btn.classList.add('attempted');
+    if (idx === current) btn.classList.add('current');
+    btn.textContent = idx + 1;
+    btn.onclick = () => { current = idx; renderQuestion(); };
+    palette.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const item = questions[current];
+  document.getElementById('qCounter').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('qText').textContent = item.q;
+
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  item.o.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[current] === i ? ' selected' : '');
+    div.innerHTML = `<span class="opt-label">${labels[i]}</span><span>${opt}</span>`;
+    div.onclick = () => {
+      answers[current] = i;
+      renderQuestion();
+    };
+    box.appendChild(div);
+  });
+
+  document.getElementById('backBtn').disabled = current === 0;
+  if (current === questions.length - 1) {
+    document.getElementById('nextBtn').classList.add('hidden');
+    document.getElementById('submitBtn').classList.remove('hidden');
+  } else {
+    document.getElementById('nextBtn').classList.remove('hidden');
+    document.getElementById('submitBtn').classList.add('hidden');
+  }
+  renderPalette();
+}
+
+function nextQuestion() { if (current < questions.length - 1) { current++; renderQuestion(); } }
+function prevQuestion() { if (current > 0) { current--; renderQuestion(); } }
+function clearResponse() { answers[current] = null; renderQuestion(); }
+
+function saveResultToApp(resultData) {
+  const statusEl = document.getElementById('saveStatus');
+  statusEl.classList.remove('hidden');
+
+  // 1. LocalStorage me save (same device / WebView result section ke liye)
+  try {
+    let allResults = JSON.parse(localStorage.getItem('aspire_results') || '[]');
+    allResults.unshift(resultData);
+    localStorage.setItem('aspire_results', JSON.stringify(allResults));
+    statusEl.textContent = "Result local storage me save ho gaya hai.";
+  } catch (e) {
+    console.error("LocalStorage error:", e);
+  }
+
+  // 2. Firebase Realtime Database me save (agar URL configured ho)
+  if (FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("AAPKA-DATABASE-NAME")) {
+    fetch(FIREBASE_DB_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(resultData)
+    })
+    .then(res => res.json())
+    .then(() => {
+      statusEl.textContent = "✅ Result Aspire App ke Result section (Firebase & Device) me save ho gaya hai!";
+    })
+    .catch(err => {
+      console.error("Firebase save error:", err);
+      statusEl.textContent = "⚠️ Result device me save hua, par Firebase sync me error aaya.";
+    });
+  }
+}
+
+function submitTest() {
+  clearInterval(timerInterval);
+  let correct = 0, wrong = 0, skipped = 0;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  const reviewHTML = questions.map((item, i) => {
+    const userAns = answers[i];
+    let cls = 'skipped', statusText = 'Unattempted (0)';
+    if (userAns === null) {
+      skipped++;
+    } else if (userAns === item.a) {
+      correct++;
+      cls = 'correct';
+      statusText = 'Sahi (+1)';
+    } else {
+      wrong++;
+      cls = 'wrong';
+      statusText = 'Galat (-0.33)';
+    }
+    return `
+      <div class="review-item ${cls}">
+        <div class="rev-status">${statusText}</div>
+        <div style="font-weight:600; margin-bottom:6px;">${item.q}</div>
+        <div style="font-size:0.9rem;">
+          Aapka Uttar: <b>${userAns !== null ? labels[userAns] + ') ' + item.o[userAns] : 'Nahi diya'}</b><br>
+          Sahi Uttar: <b style="color:var(--green);">${labels[item.a]}) ${item.o[item.a]}</b>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const score = (correct - (wrong / 3)).toFixed(2);
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-box"><h3>${score} / ${questions.length}</h3><p>Final Score</p></div>
+    <div class="stat-box"><h3 style="color:var(--green);">${correct}</h3><p>Sahi Questions</p></div>
+    <div class="stat-box"><h3 style="color:var(--red);">${wrong}</h3><p>Galat Questions</p></div>
+    <div class="stat-box"><h3 style="color:var(--grey);">${skipped}</h3><p>Unattempted</p></div>
+  `;
+  document.getElementById('reviewContainer').innerHTML = reviewHTML;
+  document.getElementById('quizView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+
+  // Result ko Aspire App me save karo
+  const studentName = localStorage.getItem('studentName') || prompt("Result save karne ke liye apna Naam daalein:") || "Student";
+  const resultData = {
+    name: studentName,
+    testName: "Ratio & Proportion (49 Q)",
+    score: parseFloat(score),
+    total: questions.length,
+    correct: correct,
+    wrong: wrong,
+    skipped: skipped,
+    date: new Date().toLocaleString("en-IN")
+  };
+  saveResultToApp(resultData);
+}
+
+renderQuestion();
+startTimer();
+</script>
+</body>
+</html>
