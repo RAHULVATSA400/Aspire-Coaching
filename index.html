@@ -676,6 +676,116 @@
 
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
+    /* ===== GALLERY-STYLE VISUAL CARDS FOR TESTS & PDFs ===== */
+    .media-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .media-cover {
+      height: 155px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .media-cover::before,
+    .media-cover::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .media-cover::before { width: 120px; height: 120px; top: -35px; right: -25px; }
+    .media-cover::after { width: 90px; height: 90px; bottom: -30px; left: -20px; }
+
+    .media-cover.science { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
+    .media-cover.reasoning { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+    .media-cover.maths { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+    .media-cover.gk { background: linear-gradient(135deg, #10b981 0%, #047857 100%); }
+    .media-cover.default { background: var(--primary-grad); }
+
+    .media-icon {
+      font-size: 3.4rem;
+      z-index: 2;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
+      transition: transform 0.35s ease;
+    }
+
+    .media-card:hover .media-icon {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .cover-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .cover-type {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .media-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .media-body h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .media-body p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
     .tag {
       display: inline-block;
       font-size: 0.69rem;
@@ -702,9 +812,9 @@
       text-decoration: none;
       background: var(--primary-grad);
       color: #fff;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       box-shadow: var(--shadow-glow);
       transition: transform 0.15s ease, opacity 0.2s ease;
@@ -1078,6 +1188,15 @@
       results: "📊 My Results"
     };
 
+    function getSubjectMeta(subject, isPdf = false) {
+      const s = (subject || '').toLowerCase();
+      if (s.includes('science')) return { cls: 'science', icon: isPdf ? '🧬' : '🔬' };
+      if (s.includes('reason')) return { cls: 'reasoning', icon: isPdf ? '📘' : '🧠' };
+      if (s.includes('math')) return { cls: 'maths', icon: isPdf ? '📐' : '➗' };
+      if (s.includes('gk') || s.includes('history')) return { cls: 'gk', icon: isPdf ? '📚' : '🌍' };
+      return { cls: 'default', icon: isPdf ? '📄' : '📝' };
+    }
+
     let activeTab = 'tests';
     let selectedSubject = 'All';
 
@@ -1308,31 +1427,47 @@
         (selectedSubject === 'All' || t.subject === selectedSubject) &&
         (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q))
       );
-      document.getElementById('testsContainer').innerHTML = tests.map(t => `
-        <div class="card">
-          <div>
-            <span class="tag">${t.subject}</span>
-            <h3>${t.title}</h3>
-            <p>${t.desc}</p>
+      document.getElementById('testsContainer').innerHTML = tests.map(t => {
+        const meta = getSubjectMeta(t.subject, false);
+        return `
+        <div class="media-card">
+          <div class="media-cover ${meta.cls}">
+            <span class="cover-badge">${t.subject}</span>
+            <span class="cover-type">MOCK TEST</span>
+            <div class="media-icon">${meta.icon}</div>
           </div>
-          <a href="${t.link}?t=${Date.now()}" class="action-btn">Start Test →</a>
-        </div>
-      `).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
+          <div class="media-body">
+            <div>
+              <h3>${t.title}</h3>
+              <p>${t.desc}</p>
+            </div>
+            <a href="${t.link}?t=${Date.now()}" class="action-btn">Start Test →</a>
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
 
       const pdfs = DATA.pdfs.filter(p =>
         (selectedSubject === 'All' || p.subject === selectedSubject) &&
         (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q))
       );
-      document.getElementById('pdfsContainer').innerHTML = pdfs.map(p => `
-        <div class="card">
-          <div>
-            <span class="tag">${p.subject}</span>
-            <h3>${p.title}</h3>
-            <p>${p.desc}</p>
+      document.getElementById('pdfsContainer').innerHTML = pdfs.map(p => {
+        const meta = getSubjectMeta(p.subject, true);
+        return `
+        <div class="media-card">
+          <div class="media-cover ${meta.cls}">
+            <span class="cover-badge">${p.subject}</span>
+            <span class="cover-type">PDF NOTES</span>
+            <div class="media-icon">${meta.icon}</div>
           </div>
-          <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open / Download PDF ↗</a>
-        </div>
-      `).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
+          <div class="media-body">
+            <div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open / Download PDF ↗</a>
+          </div>
+        </div>`;
+      }).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
 
       const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]')
         .reverse()
