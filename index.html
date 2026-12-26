@@ -1,8 +1,8 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -10,31 +10,39 @@
   <link rel="icon" type="image/png" href="aspire logo.png" />
   <style>
     :root {
-      --bg: #f1f5f9;
-      --bg-mesh: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
-                 radial-gradient(circle at 90% 10%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
-                 radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.10) 0%, transparent 45%);
-      --surface: rgba(255, 255, 255, 0.92);
+      --bg: #eef2ff;
+      --bg-mesh:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.10) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.12) 0px, transparent 50%);
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: rgba(148, 163, 184, 0.25);
+      --border: rgba(148, 163, 184, 0.22);
       --primary: #4f46e5;
-      --primary-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
+      --primary-grad: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 48%, #7c3aed 100%);
+      --accent-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       --accent: #f59e0b;
-      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14);
+      --shadow-glow: 0 10px 24px -8px rgba(79, 70, 229, 0.45);
     }
 
     body.dark {
-      --bg: #0b1120;
-      --bg-mesh: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-                 radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16) 0%, transparent 40%);
-      --surface: rgba(15, 23, 42, 0.85);
-      --surface-solid: #111827;
+      --bg: #070b14;
+      --bg-mesh:
+        radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+        radial-gradient(at 90% 5%, rgba(139, 92, 246, 0.16) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+      --surface: rgba(15, 23, 42, 0.82);
+      --surface-solid: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 10px 24px -8px rgba(99, 102, 241, 0.4);
     }
 
     * {
@@ -42,6 +50,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -50,62 +59,237 @@
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 50px;
+      padding-bottom: 92px;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
+    /* ===== SIDEBAR ===== */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      max-width: 84vw;
+      height: 100vh;
+      background: var(--surface-solid);
+      border-right: 1px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar-banner {
+      background: var(--primary-grad);
+      color: #fff;
+      padding: 22px 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sidebar-brand { display: flex; align-items: center; gap: 12px; }
+    .sidebar-brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .sidebar-brand h2 { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.2px; }
+    .sidebar-brand span { font-size: 0.72rem; opacity: 0.88; }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-menu {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .sidebar-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      padding: 4px 12px 2px;
+    }
+
+    .tab-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn .nav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(79, 70, 229, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .tab-btn:hover { background: rgba(79, 70, 229, 0.08); }
+    .tab-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
+    .tab-btn.active .nav-icon { background: rgba(255, 255, 255, 0.2); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-action {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== HERO ===== */
     .hero {
       background: var(--primary-grad);
       color: #fff;
-      padding: 20px 16px 68px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);
+      padding: 18px 16px 76px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 16px 36px -10px rgba(37, 99, 235, 0.45);
+      position: relative;
+      overflow: hidden;
     }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero::before { width: 180px; height: 180px; top: -60px; right: -40px; }
+    .hero::after { width: 140px; height: 140px; bottom: -50px; left: -30px; }
 
     .nav-bar {
       max-width: 1080px;
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      position: relative;
+      z-index: 2;
     }
 
-    .brand {
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-toggle-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      font-size: 1.25rem;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(6px);
     }
 
     .logo-img {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
       background: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       flex-shrink: 0;
     }
 
-    .brand h1 { font-size: 1.15rem; }
-    .brand p { font-size: 0.76rem; opacity: 0.9; }
-
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand-text { min-width: 0; }
+    .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 0.72rem; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     .theme-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #fff;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
     }
 
     .hero-stats {
@@ -114,51 +298,59 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+      position: relative;
+      z-index: 2;
     }
 
     .stat-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 16px;
-      padding: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 13px 10px;
       text-align: center;
     }
 
-    .stat-pill h2 { font-size: 1.2rem; font-weight: 800; }
-    .stat-pill span { font-size: 0.72rem; opacity: 0.9; }
+    .stat-pill h2 { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
+    .stat-pill span { font-size: 0.7rem; opacity: 0.92; font-weight: 600; }
 
+    /* ===== MAIN WRAPPER ===== */
     .wrapper {
       max-width: 1080px;
-      margin: -44px auto 0;
-      padding: 0 16px;
+      margin: -48px auto 0;
+      padding: 0 14px;
+      position: relative;
+      z-index: 5;
     }
 
     .daily-ticker {
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-left: 5px solid var(--accent);
-      border-radius: 16px;
-      padding: 11px 14px;
+      border-radius: 18px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       gap: 10px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .live-badge {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      background: var(--accent-grad);
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 5px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
       white-space: nowrap;
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);
     }
 
     .dot {
@@ -171,201 +363,437 @@
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 0.35; transform: scale(0.75); }
     }
 
     .marquee-wrap { overflow: hidden; white-space: nowrap; flex: 1; }
     .marquee-text {
       display: inline-block;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.87rem;
+      font-weight: 700;
       padding-left: 100%;
-      animation: scrollLeft 18s linear infinite;
+      animation: scrollLeft 19s linear infinite;
     }
     @keyframes scrollLeft {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
+    /* ===== SUCCESSFUL STUDENTS AUTO SLIDER ===== */
+    .toppers-section { margin-bottom: 22px; }
+
+    .toppers-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
     }
 
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
+    .toppers-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toppers-badge {
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .slider-container {
       position: relative;
       overflow: hidden;
-    }
-
-    .info-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 3px;
-      background: var(--primary-grad);
-    }
-
-    .info-date {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .info-card h3 { font-size: 0.95rem; margin-bottom: 4px; }
-    .info-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-
-    .tabs {
-      display: flex;
-      gap: 10px;
-      background: var(--surface);
-      padding: 8px;
-      border-radius: 16px;
+      border-radius: 22px;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      overflow-x: auto;
     }
 
-    .tab-btn {
-      flex: 1;
-      min-width: 115px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
+    .slider-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+      height: 240px;
+      overflow: hidden;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .tab-btn.active {
-      background: var(--primary-grad);
+    @media (min-width: 640px) {
+      .slide { height: 290px; }
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.22) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 18px 28px;
       color: #fff;
     }
 
-    .controls { margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .slide-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .slide-overlay h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .slide-overlay p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background 0.2s ease;
+    }
+
+    .slider-btn:hover { background: rgba(15, 23, 42, 0.8); }
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .s-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .s-dot.active { width: 22px; background: #f59e0b; }
+
+    .current-section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .current-section-title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.2px; }
+
+    .mini-action-btn {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls { margin: 10px 0 18px; display: flex; flex-direction: column; gap: 11px; }
     .search-box input {
       width: 100%;
       padding: 13px 16px;
-      border-radius: 14px;
+      border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface-solid);
       color: var(--text);
       font-size: 0.92rem;
+      font-weight: 500;
       outline: none;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
     .pill {
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.79rem;
+      font-weight: 700;
       border: 1px solid var(--border);
       background: var(--surface-solid);
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
     }
 
     .pill.active {
-      background: var(--primary);
+      background: var(--primary-grad);
       color: #fff;
-      border-color: var(--primary);
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 16px;
+      gap: 15px;
     }
 
     .card {
       background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
     .tag {
       display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
       background: rgba(79, 70, 229, 0.12);
       color: var(--primary);
       margin-bottom: 10px;
       width: fit-content;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     body.dark .tag { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
-    .card h3 { font-size: 1.02rem; margin-bottom: 6px; line-height: 1.35; }
-    .card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; line-height: 1.4; }
+    .card h3 { font-size: 1.03rem; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+    .card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
 
     .action-btn {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       text-decoration: none;
       background: var(--primary-grad);
       color: #fff;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
+
+    .action-btn:active { transform: scale(0.97); }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .metric-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+    }
+    .metric-box strong { display: block; font-size: 0.96rem; margin-top: 2px; }
 
     .gallery-card {
       background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .gallery-img-wrap { overflow: hidden; height: 200px; }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.35s ease; }
+    .gallery-card:hover img { transform: scale(1.04); }
+    .gallery-caption { padding: 13px 16px; font-size: 0.9rem; font-weight: 800; }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 520px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 7px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.28);
+      z-index: 900;
     }
 
-    .gallery-img-wrap { overflow: hidden; height: 195px; }
-    .gallery-card img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-    .gallery-caption { padding: 12px 15px; font-size: 0.88rem; font-weight: 700; }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 15px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bnav-btn span.ico { font-size: 1.15rem; line-height: 1; }
+    .bnav-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
 
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      z-index: 200;
+      background: rgba(2, 6, 23, 0.9);
+      z-index: 1100;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      backdrop-filter: blur(4px);
     }
-    .modal img { max-width: 100%; max-height: 85vh; border-radius: 16px; }
+    .modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
 
-    .section { display: none; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
     .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Sidebar Menu -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-banner">
+      <div class="sidebar-brand">
+        <img src="aspire logo.png" alt="Logo" />
+        <div>
+          <h2>ASPIRE PORTAL</h2>
+          <span>Official Learning App</span>
+        </div>
+      </div>
+      <button class="close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav class="sidebar-menu">
+      <div class="sidebar-label">Main Menu</div>
+      <button class="tab-btn active" data-tab="tests" onclick="openTab('tests', this)">
+        <span class="nav-icon">📝</span> Test Series
+      </button>
+      <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
+        <span class="nav-icon">📄</span> PDF Notes
+      </button>
+      <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
+        <span class="nav-icon">🖼️</span> Photo Gallery
+      </button>
+      <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
+        <span class="nav-icon">📊</span> My Results
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-action" onclick="forceRefresh()">↻ Refresh Portal</button>
+      <button class="sidebar-action" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </aside>
+
   <header class="hero">
     <div class="nav-bar">
       <div class="brand">
+        <button class="menu-toggle-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
         <img src="aspire logo.png" alt="Logo" class="logo-img" />
-        <div>
-          <h1>ASPIRE COACHING CENTRE </h1>
+        <div class="brand-text">
+          <h1>ASPIRE COACHING CENTRE</h1>
           <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
         </div>
       </div>
@@ -399,14 +827,23 @@
       </div>
     </div>
 
-    <div class="info-grid" id="dailyInfoContainer"></div>
+    <!-- Successful Students Auto Slider -->
+    <section class="toppers-section">
+      <div class="toppers-header">
+        <div class="toppers-title">🏆 Our Successful Students</div>
+        <span class="toppers-badge">Selected</span>
+      </div>
+      <div class="slider-container" id="topperSlider">
+        <div class="slider-track" id="sliderTrack"></div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Previous slide">‹</button>
+        <button class="slider-btn next" onclick="moveSlide(1)" aria-label="Next slide">›</button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </section>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('tests', this)">📝 Test Series</button>
-      <button class="tab-btn" onclick="openTab('pdfs', this)">📄 PDF Notes</button>
-      <button class="tab-btn" onclick="openTab('gallery', this)">🖼️ Photo Gallery</button>
-      <button class="tab-btn" onclick="openTab('results', this)">📊 My Results</button>
-
+    <div class="current-section-bar">
+      <div class="current-section-title" id="sectionTitle">📝 Test Series</div>
+      <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
     </div>
 
     <div class="controls">
@@ -420,8 +857,23 @@
     <div id="pdfs" class="section"><div class="grid" id="pdfsContainer"></div></div>
     <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
     <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
-
   </main>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="tests" onclick="openTab('tests')">
+      <span class="ico">📝</span><span>Tests</span>
+    </button>
+    <button class="bnav-btn" data-tab="pdfs" onclick="openTab('pdfs')">
+      <span class="ico">📄</span><span>PDFs</span>
+    </button>
+    <button class="bnav-btn" data-tab="gallery" onclick="openTab('gallery')">
+      <span class="ico">🖼️</span><span>Gallery</span>
+    </button>
+    <button class="bnav-btn" data-tab="results" onclick="openTab('results')">
+      <span class="ico">📊</span><span>Results</span>
+    </button>
+  </nav>
 
   <div class="modal" id="photoModal">
     <img id="modalImg" src="" alt="Preview" />
@@ -429,39 +881,85 @@
 
   <script>
     // ====================================================
-    // 👇 APNA DATA YAHAN UPDATE KAREIN (NOTICE, TESTS, PDF, PHOTO)
+    // 👇 APNA DATA YAHAN UPDATE KAREIN (TICKER, TOPPERS, TESTS, PDF, PHOTO)
     // ====================================================
     const DATA = {
       tickerMessage: "📢 इस बार का मासिक महा क्विज 26/12/2026 को भुरकुंडा एस्पायर कोचिंग में 8 बजे से आयोजित होगा.",
 
-      dailyInfo: [
+      // 🏆 10 Successful Students (Example / Demo online photos ke saath)
+      toppers: [
         {
-          date: "20 Dec 2026",
-          title: "New Mock Test Live",
-          desc: "ALP CBT-2 Basic Science & Engineering aur Maths ka naya online test upload ho gaya hai."
+          badge: "Selected • Railway ALP",
+          name: "Rahul Kumar",
+          exam: "ALP CBT-2 Final Selection",
+          img: "https://picsum.photos/seed/aspire1/900/500"
         },
         {
-          date: "Sunday Special",
-          title: "Combined Offline + Online Test",
-          desc: "Aaj subah 9:00 AM se weekly rank test hoga. Time se join karein."
+          badge: "Selected • SSC CGL",
+          name: "Priya Kumari",
+          exam: "SSC CGL Qualified",
+          img: "https://picsum.photos/seed/aspire2/900/500"
         },
         {
-          date: "Free Study Material",
-          title: "PDF Notes Added",
-          desc: "Exam oriented quick revision notes ab PDF Notes tab mein available hain."
+          badge: "Selected • Railway Group D",
+          name: "Amit Kumar",
+          exam: "RRB Group D Final Merit",
+          img: "https://picsum.photos/seed/aspire3/900/500"
+        },
+        {
+          badge: "Top Scorer • Aspire",
+          name: "Anjali Singh",
+          exam: "Monthly Mega Quiz Winner",
+          img: "https://picsum.photos/seed/aspire4/900/500"
+        },
+        {
+          badge: "Selected • SSC GD",
+          name: "Vikash Mahato",
+          exam: "SSC GD Final Selection",
+          img: "https://picsum.photos/seed/aspire5/900/500"
+        },
+        {
+          badge: "Selected • JSSC",
+          name: "Neha Verma",
+          exam: "JSSC Exam Qualified",
+          img: "https://picsum.photos/seed/aspire6/900/500"
+        },
+        {
+          badge: "Selected • Railway Technician",
+          name: "Saurabh Yadav",
+          exam: "RRB Technician Selection",
+          img: "https://picsum.photos/seed/aspire7/900/500"
+        },
+        {
+          badge: "Selected • Bihar Police",
+          name: "Pooja Sharma",
+          exam: "Constable Final Selection",
+          img: "https://picsum.photos/seed/aspire8/900/500"
+        },
+        {
+          badge: "Topper • Science",
+          name: "Deepak Kumar",
+          exam: "Mock Test Series Rank 1",
+          img: "https://picsum.photos/seed/aspire9/900/500"
+        },
+        {
+          badge: "Selected • SSC MTS",
+          name: "Rani Kumari",
+          exam: "SSC MTS Final Selection",
+          img: "https://picsum.photos/seed/aspire10/900/500"
         }
       ],
 
       tests: [
         {
           subject: "Science",
-          title: "ALP CBT-2 Basic Science & Engineering Mock Test",
+          title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 1)",
           desc: "45 Questions • 40 Mins • 1/3 Negative Marking",
           link: "BSED S1.HTML"
         },
-                {
+        {
           subject: "Science",
-          title: "ALP CBT-2 Basic Science & Engineering Mock Test",
+          title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 2)",
           desc: "45 Questions • 40 Mins • 1/3 Negative Marking",
           link: "BSED S2.HTML"
         },
@@ -473,7 +971,7 @@
         },
         {
           subject: "Maths",
-          title: "Ratio & Propotion Part 1",
+          title: "Ratio & Proportion Part 1",
           desc: "49 Questions • 40 Mins • Speed Booster",
           link: "ratio & propotion part 1.html"
         },
@@ -518,29 +1016,164 @@
       ]
     };
 
+    const TAB_TITLES = {
+      tests: "📝 Test Series",
+      pdfs: "📄 PDF Notes",
+      gallery: "🖼️ Photo Gallery",
+      results: "📊 My Results"
+    };
+
     let activeTab = 'tests';
     let selectedSubject = 'All';
 
-    // Web2App Cache-Bypass Force Refresh
+    // ===== TOPPERS RANDOM AUTO SLIDER =====
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function initTopperSlider() {
+      const track = document.getElementById('sliderTrack');
+      const dotsBox = document.getElementById('sliderDots');
+      const sliderBox = document.getElementById('topperSlider');
+
+      if (!DATA.toppers || !DATA.toppers.length) {
+        sliderBox.parentElement.style.display = 'none';
+        return;
+      }
+
+      const shuffledToppers = [...DATA.toppers].sort(() => Math.random() - 0.5);
+
+      track.innerHTML = shuffledToppers.map(s => `
+        <div class="slide" onclick="viewPhoto('${s.img}')">
+          <img src="${s.img}" alt="${s.name}" />
+          <div class="slide-overlay">
+            <span class="slide-tag">${s.badge}</span>
+            <h3>${s.name}</h3>
+            <p>${s.exam}</p>
+          </div>
+        </div>
+      `).join('');
+
+      dotsBox.innerHTML = shuffledToppers.map((_, i) =>
+        `<button class="s-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+      ).join('');
+
+      startAutoSlide();
+
+      sliderBox.addEventListener('mouseenter', stopAutoSlide);
+      sliderBox.addEventListener('mouseleave', startAutoSlide);
+      sliderBox.addEventListener('touchstart', stopAutoSlide, { passive: true });
+      sliderBox.addEventListener('touchend', startAutoSlide, { passive: true });
+    }
+
+    function updateSlider() {
+      const track = document.getElementById('sliderTrack');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.s-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function moveSlide(step) {
+      const total = DATA.toppers.length;
+      currentSlide = (currentSlide + step + total) % total;
+      updateSlider();
+      restartAutoSlide();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+      restartAutoSlide();
+    }
+
+    function startAutoSlide() {
+      if (DATA.toppers.length <= 1) return;
+      stopAutoSlide();
+      slideTimer = setInterval(() => {
+        currentSlide = (currentSlide + 1) % DATA.toppers.length;
+        updateSlider();
+      }, 3500);
+    }
+
+    function stopAutoSlide() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    function restartAutoSlide() {
+      stopAutoSlide();
+      startAutoSlide();
+    }
+
+    // ===== SIDEBAR & NAVIGATION =====
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebarOverlay').classList.add('open');
+      history.pushState({ type: 'sidebar' }, '', '#menu');
+    }
+
+    function closeSidebar(fromBack = false) {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('open')) return;
+      sidebar.classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+      if (!fromBack && history.state && history.state.type === 'sidebar') {
+        history.back();
+      }
+    }
+
     function forceRefresh() {
       window.location.replace(window.location.pathname + '?t=' + Date.now());
     }
 
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
     function toggleTheme() {
-      document.body.classList.toggle('dark');
-      document.getElementById('themeToggle').textContent =
-        document.body.classList.contains('dark') ? '☀️' : '🌙';
+      const isDark = !document.body.classList.contains('dark');
+      localStorage.setItem('aspire_dark_mode', isDark ? '1' : '0');
+      applyTheme(isDark);
+    }
+
+    if (localStorage.getItem('aspire_dark_mode') === '1') {
+      applyTheme(true);
+    }
+
+    function clearResults() {
+      if (confirm('Kya aap saare saved test results delete karna chahte hain?')) {
+        localStorage.removeItem('aspire_results');
+        renderAll();
+      }
     }
 
     function openTab(tabId, btn, fromBack = false) {
       activeTab = tabId;
       selectedSubject = 'All';
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => b.classList.remove('active'));
 
-      // Phone ke back button ke liye history save karein
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
+
+      document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
+
+      const secBtn = document.getElementById('sectionActionBtn');
+      if (tabId === 'results') {
+        secBtn.textContent = '🗑️ Clear All';
+        secBtn.onclick = clearResults;
+      } else {
+        secBtn.textContent = '☰ Menu';
+        secBtn.onclick = openSidebar;
+      }
+
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+
       if (!fromBack) {
         history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
       }
@@ -558,11 +1191,9 @@
     function viewPhoto(src) {
       document.getElementById('modalImg').src = src;
       document.getElementById('photoModal').style.display = 'flex';
-      // Photo preview khulte hi history state add karein
       history.pushState({ type: 'modal' }, '', '#photo');
     }
 
-    // Photo modal par click karke band karne par history wapas lein
     document.getElementById('photoModal').addEventListener('click', function () {
       if (this.style.display === 'flex') {
         this.style.display = 'none';
@@ -572,26 +1203,27 @@
       }
     });
 
-    // Phone ka Back button dabane par app close hone ke bajaye ye chalega
     window.addEventListener('popstate', function () {
       const modal = document.getElementById('photoModal');
       if (modal.style.display === 'flex') {
         modal.style.display = 'none';
         return;
       }
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar.classList.contains('open')) {
+        closeSidebar(true);
+        return;
+      }
       if (activeTab !== 'tests') {
-        const testBtn = document.querySelector('.tab-btn');
-        openTab('tests', testBtn, true);
+        openTab('tests', null, true);
       }
     });
 
-    // App khulte hi default state set karein
     history.replaceState({ type: 'tab', tabId: 'tests' }, '', '#tests');
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
       if (activeTab === 'gallery' || activeTab === 'results') {
-
         box.innerHTML = '';
         return;
       }
@@ -610,13 +1242,6 @@
       document.getElementById('statPhotos').textContent = DATA.gallery.length;
 
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
-      document.getElementById('dailyInfoContainer').innerHTML = DATA.dailyInfo.map(item => `
-        <div class="info-card">
-          <div class="info-date">${item.date}</div>
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-        </div>
-      `).join('');
 
       const tests = DATA.tests.filter(t =>
         (selectedSubject === 'All' || t.subject === selectedSubject) &&
@@ -647,24 +1272,27 @@
           <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open / Download PDF ↗</a>
         </div>
       `).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
-         const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]').reverse();
-   document.getElementById('resultsContainer').innerHTML = savedResults.length
-     ? savedResults.map(r => `
-         <div class="card">
-           <div>
-             <span class="tag">${r.date}</span>
-             <h3>${r.testName}</h3>
-             <p style="margin-top:8px; line-height:1.8;">
-               <strong>Total Score:</strong> ${r.score} / ${r.totalMarks}<br>
-               <strong>Total Attempted:</strong> ${r.attempted} / ${r.totalQuestions}<br>
-               <span style="color:#16a34a;"><strong>Right:</strong> ${r.correct}</span> | 
-               <span style="color:#dc2626;"><strong>Wrong:</strong> ${r.wrong}</span>
-             </p>
-           </div>
-         </div>
-       `).join('')
-     : '<p style="color:var(--muted);">Abhi tak koi test submit nahi kiya gaya hai.</p>';
 
+      const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]')
+        .reverse()
+        .filter(r => (r.testName || '').toLowerCase().includes(q) || (r.date || '').toLowerCase().includes(q));
+
+      document.getElementById('resultsContainer').innerHTML = savedResults.length
+        ? savedResults.map(r => `
+            <div class="card">
+              <div>
+                <span class="tag">${r.date}</span>
+                <h3>${r.testName}</h3>
+                <div class="result-metrics">
+                  <div class="metric-box">Score<strong>${r.score} / ${r.totalMarks}</strong></div>
+                  <div class="metric-box">Attempted<strong>${r.attempted} / ${r.totalQuestions}</strong></div>
+                  <div class="metric-box" style="color:#16a34a;">Right<strong>${r.correct}</strong></div>
+                  <div class="metric-box" style="color:#dc2626;">Wrong<strong>${r.wrong}</strong></div>
+                </div>
+              </div>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted);">Abhi tak koi test submit nahi kiya gaya hai.</p>';
 
       const photos = DATA.gallery.filter(g => g.title.toLowerCase().includes(q));
       document.getElementById('galleryContainer').innerHTML = photos.map(g => `
@@ -677,9 +1305,9 @@
       `).join('') || '<p style="color:var(--muted);">Koi photo nahi mila.</p>';
     }
 
+    initTopperSlider();
     renderFilters();
     renderAll();
   </script>
 </body>
 </html>
-
