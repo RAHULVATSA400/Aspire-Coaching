@@ -882,6 +882,24 @@
         inset 0 0 20px rgba(245, 158, 11, 0.15);
     }
 
+    .gallery-cat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      color: #fef08a;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      pointer-events: none;
+    }
+
     .gallery-card img {
       width: 100%;
       height: 100%;
@@ -1272,19 +1290,33 @@
         }
       ],
 
+      // 🖼️ Photo Gallery with Categories (Railway, SSC, Police, Coaching, etc.)
       gallery: [
         {
+          category: "Coaching",
           title: "Aspire Coaching Centre",
           img: "aspire logo.png"
         },
         {
+          category: "Coaching",
           title: "Aspire Coaching Centre",
           img: "hero.jpeg"
         },
         {
-          title: "ASSISTENT LOCO PILOT ",
+          category: "Railway",
+          title: "ASSISTENT LOCO PILOT",
           img: "rahul alp.jpg"
         },
+        {
+          category: "SSC",
+          title: "SSC CGL Selected Student",
+          img: "https://picsum.photos/seed/aspire2/500/600"
+        },
+        {
+          category: "Police",
+          title: "Bihar Police Qualified",
+          img: "https://picsum.photos/seed/aspire8/500/600"
+        }
       ]
     };
 
@@ -1586,8 +1618,15 @@
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
-      if (activeTab === 'gallery' || activeTab === 'results') {
+      if (activeTab === 'results') {
         box.innerHTML = '';
+        return;
+      }
+      if (activeTab === 'gallery') {
+        const categories = ['All', ...new Set(DATA.gallery.map(g => g.category || 'General'))];
+        box.innerHTML = categories.map(c =>
+          `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`
+        ).join('');
         return;
       }
       const list = activeTab === 'tests' ? DATA.tests : DATA.pdfs;
@@ -1673,10 +1712,15 @@
           `).join('')
         : '<p style="color:var(--muted);">Abhi tak koi test submit nahi kiya gaya hai.</p>';
 
-      const photos = DATA.gallery.filter(g => g.title.toLowerCase().includes(q));
+      const photos = DATA.gallery.filter(g => {
+        const cat = g.category || 'General';
+        return (selectedSubject === 'All' || cat === selectedSubject) &&
+               (g.title.toLowerCase().includes(q) || cat.toLowerCase().includes(q));
+      });
       document.getElementById('galleryContainer').innerHTML = photos.map(g => `
         <div class="gallery-card">
           <div class="gallery-img-wrap">
+            <span class="gallery-cat-badge">${g.category || 'General'}</span>
             <img src="${g.img}" alt="${g.title}" onclick="viewPhoto('${g.img}')" />
           </div>
           <div class="gallery-caption">${g.title}</div>
