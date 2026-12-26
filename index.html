@@ -425,7 +425,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 4; /* active card (z-index: 5) ke bilkul peeche */
+      z-index: 4;
     }
 
     .vg-carousel {
@@ -655,6 +655,87 @@
       gap: 15px;
     }
 
+    /* ===== 2 TESTS & 2 PDFs PER ROW (SIDE BY SIDE) ===== */
+    #testsContainer,
+    #pdfsContainer {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    #testsContainer .media-cover,
+    #pdfsContainer .media-cover {
+      height: 112px;
+    }
+
+    #testsContainer .media-icon,
+    #pdfsContainer .media-icon {
+      font-size: 2.5rem;
+    }
+
+    #testsContainer .cover-badge,
+    #pdfsContainer .cover-badge {
+      top: 8px;
+      left: 8px;
+      font-size: 0.6rem;
+      padding: 3px 8px;
+    }
+
+    #testsContainer .cover-type,
+    #pdfsContainer .cover-type {
+      top: 8px;
+      right: 8px;
+      font-size: 0.56rem;
+      padding: 3px 7px;
+    }
+
+    #testsContainer .media-body,
+    #pdfsContainer .media-body {
+      padding: 11px 11px 12px;
+      gap: 9px;
+    }
+
+    #testsContainer .media-body h3,
+    #pdfsContainer .media-body h3 {
+      font-size: 0.84rem;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    #testsContainer .media-body p,
+    #pdfsContainer .media-body p {
+      font-size: 0.71rem;
+      line-height: 1.35;
+    }
+
+    #testsContainer .action-btn,
+    #pdfsContainer .action-btn {
+      padding: 9px 10px;
+      font-size: 0.76rem;
+      border-radius: 11px;
+    }
+
+    .new-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 4;
+      background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.55);
+      animation: newPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes newPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
     .card {
       background: var(--surface-solid);
       border: 1px solid var(--border);
@@ -779,6 +860,28 @@
       margin: 0;
     }
 
+    .form-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .form-date-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #b91c1c;
+      background: rgba(239, 68, 68, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    body.dark .form-date-pill {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.2);
+    }
+
     .tag {
       display: inline-block;
       font-size: 0.69rem;
@@ -871,7 +974,6 @@
       background: #e2e8f0;
     }
 
-    /* Photo ke andar bahut halkaa yellow glow */
     .gallery-img-wrap::after {
       content: "";
       position: absolute;
@@ -925,21 +1027,21 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== BOTTOM NAV (NO WHITE BOX - PURE FLOATING CIRCLES + BOUNCE & GLOW) ===== */
+    /* ===== BOTTOM NAV (NO WHITE BOX - 5 FLOATING CIRCLES + BOUNCE & GLOW) ===== */
     .bottom-nav {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 520px;
+      width: calc(100% - 16px);
+      max-width: 540px;
       background: transparent;
       border: none;
       box-shadow: none;
       backdrop-filter: none;
-      padding: 6px 10px;
+      padding: 6px 6px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       align-items: center;
       justify-items: center;
       gap: 4px;
@@ -952,11 +1054,11 @@
       background: var(--surface);
       backdrop-filter: blur(12px);
       color: var(--muted);
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       padding: 0;
       border-radius: 50%;
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
@@ -969,7 +1071,7 @@
     }
 
     .bnav-btn span.ico {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       line-height: 1;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -989,7 +1091,6 @@
       animation: iconPop 0.45s ease;
     }
 
-    /* Glowing ripple ring around selected circle */
     .bnav-btn.active::after {
       content: "";
       position: absolute;
@@ -1070,6 +1171,9 @@
       <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
         <span class="nav-icon">📄</span> PDF Notes
       </button>
+      <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
+        <span class="nav-icon">📋</span> Recent Forms
+      </button>
       <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
         <span class="nav-icon">🖼️</span> Photo Gallery
       </button>
@@ -1144,13 +1248,14 @@
 
     <div class="controls">
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF or photo..." oninput="renderAll()" />
+        <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, form or photo..." oninput="renderAll()" />
       </div>
       <div class="filter-pills" id="filterPills"></div>
     </div>
 
     <div id="tests" class="section active"><div class="grid" id="testsContainer"></div></div>
     <div id="pdfs" class="section"><div class="grid" id="pdfsContainer"></div></div>
+    <div id="forms" class="section"><div class="grid" id="formsContainer"></div></div>
     <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
     <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
   </main>
@@ -1162,6 +1267,9 @@
     </button>
     <button class="bnav-btn" data-tab="pdfs" onclick="openTab('pdfs')">
       <span class="ico">📄</span><span>PDFs</span>
+    </button>
+    <button class="bnav-btn" data-tab="forms" onclick="openTab('forms')">
+      <span class="ico">📋</span><span>Forms</span>
     </button>
     <button class="bnav-btn" data-tab="gallery" onclick="openTab('gallery')">
       <span class="ico">🖼️</span><span>Gallery</span>
@@ -1177,7 +1285,7 @@
 
   <script>
     // ====================================================
-    // 👇 APNA DATA YAHAN UPDATE KAREIN (TICKER, TOPPERS, TESTS, PDF, PHOTO)
+    // 👇 APNA DATA YAHAN UPDATE KAREIN (TICKER, TOPPERS, TESTS, PDF, FORMS, PHOTO)
     // ====================================================
     const DATA = {
       tickerMessage: "📢 इस बार का मासिक महा क्विज 26/12/2026 को भुरकुंडा एस्पायर कोचिंग में 8 बजे से आयोजित होगा.",
@@ -1236,57 +1344,95 @@
         }
       ],
 
+      // 📝 Tests (isNew: true wale test sabse upar aur NEW badge ke saath dikhenge)
       tests: [
         {
           subject: "Science",
           title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 1)",
           desc: "45 Questions • 40 Mins • 1/3 Negative Marking",
-          link: "BSED S1.HTML"
+          link: "BSED S1.HTML",
+          isNew: true
         },
         {
           subject: "Science",
           title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 2)",
           desc: "45 Questions • 40 Mins • 1/3 Negative Marking",
-          link: "BSED S2.HTML"
+          link: "BSED S2.HTML",
+          isNew: true
         },
         {
           subject: "Reasoning",
           title: "Daily Reasoning Test (20 Dec 2026)",
           desc: "25 Questions • 20 Mins • 1/3 Negative Marking",
-          link: "REASONING1.html"
+          link: "REASONING1.html",
+          isNew: true
         },
         {
           subject: "Maths",
           title: "Ratio & Proportion Part 1",
           desc: "49 Questions • 40 Mins • Speed Booster",
-          link: "ratio & propotion part 1.html"
+          link: "ratio & propotion part 1.html",
+          isNew: true
         },
         {
           subject: "GK",
           title: "Modern Indian History Quiz",
           desc: "35 Questions • 30 Mins • Aspire Special Series",
-          link: "history-test-1.html"
+          link: "history-test-1.html",
+          isNew: true
         }
       ],
 
+      // 📄 PDFs (isNew: true wale PDF sabse upar aur NEW badge ke saath dikhenge)
       pdfs: [
         {
           subject: "Maths",
           title: "BODMAS & Simplification Formula Sheet",
           desc: "Important short tricks and solved examples (PDF).",
-          link: "pdfs/maths-bodmas.pdf"
+          link: "pdfs/maths-bodmas.pdf",
+          isNew: true
         },
         {
           subject: "Science",
           title: "Biology Top 100 One-Liner Notes",
           desc: "Fast revision notes for competitive exams.",
-          link: "pdfs/biology-notes.pdf"
+          link: "pdfs/biology-notes.pdf",
+          isNew: true
         },
         {
           subject: "Reasoning",
           title: "Calendar & Blood Relation Tricks",
           desc: "Step-by-step practice sheet PDF.",
-          link: "pdfs/reasoning-tricks.pdf"
+          link: "pdfs/reasoning-tricks.pdf",
+          isNew: true
+        }
+      ],
+
+      // 📋 Recent Forms (Naye vacancy / exam forms yahan add karein)
+      forms: [
+        {
+          category: "Railway",
+          title: "RRB ALP & Technician Online Form",
+          desc: "Official notification aur apply link check karein.",
+          lastDate: "Update Soon",
+          link: "https://www.indianrailways.gov.in/",
+          isNew: true
+        },
+        {
+          category: "SSC",
+          title: "SSC GD Constable / CGL Recruitment",
+          desc: "Staff Selection Commission official portal.",
+          lastDate: "Update Soon",
+          link: "https://ssc.gov.in/",
+          isNew: true
+        },
+        {
+          category: "JSSC",
+          title: "Jharkhand SSC Latest Vacancy Form",
+          desc: "JSSC ke naye exams aur notice yahan dekhein.",
+          lastDate: "Update Soon",
+          link: "https://jssc.nic.in/",
+          isNew: false
         }
       ],
 
@@ -1323,6 +1469,7 @@
     const TAB_TITLES = {
       tests: "📝 Test Series",
       pdfs: "📄 PDF Notes",
+      forms: "📋 Recent Forms",
       gallery: "🖼️ Photo Gallery",
       results: "📊 My Results"
     };
@@ -1383,8 +1530,8 @@
       confettiParticles.forEach(p => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.19; // gravity
-        p.vx *= 0.985; // air drag
+        p.vy += 0.19;
+        p.vx *= 0.985;
         p.rotation += p.rotSpeed;
         p.life -= 0.015;
 
@@ -1425,7 +1572,6 @@
         return;
       }
 
-      // Har baar random order mein show karein
       shuffledToppers = [...DATA.toppers].sort(() => Math.random() - 0.5);
 
       sliderBox.innerHTML = shuffledToppers.map((s, i) => `
@@ -1478,7 +1624,6 @@
         else card.classList.add('hidden');
       });
 
-      // Har active student ke peeche party popper phootega
       burstPartyPopper();
     }
 
@@ -1629,6 +1774,13 @@
         ).join('');
         return;
       }
+      if (activeTab === 'forms') {
+        const categories = ['All', ...new Set((DATA.forms || []).map(f => f.category || 'General'))];
+        box.innerHTML = categories.map(c =>
+          `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`
+        ).join('');
+        return;
+      }
       const list = activeTab === 'tests' ? DATA.tests : DATA.pdfs;
       const subjects = ['All', ...new Set(list.map(i => i.subject))];
       box.innerHTML = subjects.map(s =>
@@ -1645,17 +1797,29 @@
 
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
 
-      const tests = DATA.tests.filter(t =>
-        (selectedSubject === 'All' || t.subject === selectedSubject) &&
-        (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q))
-      );
+      // Track first test index per subject
+      const firstTestBySubject = {};
+      DATA.tests.forEach((t, idx) => {
+        if (firstTestBySubject[t.subject] === undefined) firstTestBySubject[t.subject] = idx;
+      });
+
+      const tests = DATA.tests
+        .filter(t =>
+          (selectedSubject === 'All' || t.subject === selectedSubject) &&
+          (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q))
+        )
+        .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
+
       document.getElementById('testsContainer').innerHTML = tests.map(t => {
         const meta = getSubjectMeta(t.subject, false);
+        const origIdx = DATA.tests.indexOf(t);
+        const showNew = t.isNew === true || firstTestBySubject[t.subject] === origIdx;
         return `
         <div class="media-card">
           <div class="media-cover ${meta.cls}">
             <span class="cover-badge">${t.subject}</span>
-            <span class="cover-type">MOCK TEST</span>
+            <span class="cover-type">TEST</span>
+            ${showNew ? '<span class="new-badge">NEW</span>' : ''}
             <div class="media-icon">${meta.icon}</div>
           </div>
           <div class="media-body">
@@ -1668,17 +1832,29 @@
         </div>`;
       }).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
 
-      const pdfs = DATA.pdfs.filter(p =>
-        (selectedSubject === 'All' || p.subject === selectedSubject) &&
-        (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q))
-      );
+      // Track first PDF index per subject
+      const firstPdfBySubject = {};
+      DATA.pdfs.forEach((p, idx) => {
+        if (firstPdfBySubject[p.subject] === undefined) firstPdfBySubject[p.subject] = idx;
+      });
+
+      const pdfs = DATA.pdfs
+        .filter(p =>
+          (selectedSubject === 'All' || p.subject === selectedSubject) &&
+          (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q))
+        )
+        .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
+
       document.getElementById('pdfsContainer').innerHTML = pdfs.map(p => {
         const meta = getSubjectMeta(p.subject, true);
+        const origIdx = DATA.pdfs.indexOf(p);
+        const showNew = p.isNew === true || firstPdfBySubject[p.subject] === origIdx;
         return `
         <div class="media-card">
           <div class="media-cover ${meta.cls}">
             <span class="cover-badge">${p.subject}</span>
-            <span class="cover-type">PDF NOTES</span>
+            <span class="cover-type">PDF</span>
+            ${showNew ? '<span class="new-badge">NEW</span>' : ''}
             <div class="media-icon">${meta.icon}</div>
           </div>
           <div class="media-body">
@@ -1686,10 +1862,30 @@
               <h3>${p.title}</h3>
               <p>${p.desc}</p>
             </div>
-            <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open / Download PDF ↗</a>
+            <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open PDF ↗</a>
           </div>
         </div>`;
       }).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
+
+      const forms = (DATA.forms || []).filter(f => {
+        const cat = f.category || 'General';
+        return (selectedSubject === 'All' || cat === selectedSubject) &&
+               (f.title.toLowerCase().includes(q) || cat.toLowerCase().includes(q) || (f.desc || '').toLowerCase().includes(q));
+      });
+      document.getElementById('formsContainer').innerHTML = forms.map(f => `
+        <div class="card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="tag" style="margin-bottom:0;">${f.category || 'General'}</span>
+              ${f.isNew ? '<span style="background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;font-size:0.62rem;font-weight:900;padding:3px 9px;border-radius:999px;">NEW</span>' : ''}
+            </div>
+            <h3>${f.title}</h3>
+            <p style="margin-bottom:10px;">${f.desc || ''}</p>
+            ${f.lastDate ? `<div class="form-meta"><span class="form-date-pill">📅 Last Date: ${f.lastDate}</span></div>` : ''}
+          </div>
+          <a href="${f.link}" target="_blank" class="action-btn" style="margin-top:14px;">Apply / Official Link ↗</a>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">Abhi koi recent form nahi hai.</p>';
 
       const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]')
         .reverse()
