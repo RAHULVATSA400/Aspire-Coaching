@@ -418,6 +418,16 @@
       position: relative;
     }
 
+    /* ===== PARTY POPPER CONFETTI CANVAS BEHIND ACTIVE STUDENT ===== */
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4; /* active card (z-index: 5) ke bilkul peeche */
+    }
+
     .vg-carousel {
       position: relative;
       height: 270px;
@@ -1029,7 +1039,7 @@
       </div>
     </div>
 
-    <!-- Successful Students (Vidyagram Style Center-Spotlight Slider with Left/Right Buttons) -->
+    <!-- Successful Students (Vidyagram Style Center-Spotlight Slider + Party Popper Behind Active Card) -->
     <section class="toppers-section">
       <div class="toppers-header">
         <div class="toppers-title">Students who <span>made it</span></div>
@@ -1037,6 +1047,7 @@
       </div>
 
       <div class="vg-carousel-wrap">
+        <canvas id="confettiCanvas"></canvas>
         <button class="vg-nav-btn prev" onclick="moveVgSlide(-1)" aria-label="Previous student">‹</button>
         <div class="vg-carousel" id="topperSlider"></div>
         <button class="vg-nav-btn next" onclick="moveVgSlide(1)" aria-label="Next student">›</button>
@@ -1233,6 +1244,80 @@
     let activeTab = 'tests';
     let selectedSubject = 'All';
 
+    // ===== REALISTIC PARTY POPPER / CONFETTI BURST =====
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function burstPartyPopper() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2 + 10;
+      const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#facc15', '#ffffff'];
+
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.random() * Math.PI * 1.4) - Math.PI * 1.2;
+        const speed = 3.5 + Math.random() * 6.5;
+        confettiParticles.push({
+          x: cx + (Math.random() * 30 - 15),
+          y: cy + (Math.random() * 20 - 10),
+          vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * 0.9,
+          vy: -Math.abs(Math.sin(angle) * speed) - (2 + Math.random() * 2.5),
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 14,
+          life: 1,
+          shape: Math.random() > 0.35 ? 'rect' : 'circle'
+        });
+      }
+
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.19; // gravity
+        p.vx *= 0.985; // air drag
+        p.rotation += p.rotSpeed;
+        p.life -= 0.015;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < canvas.height + 20);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
     // ===== VIDYAGRAM STYLE AUTO SLIDER =====
     let currentSlide = 0;
     let slideTimer = null;
@@ -1297,6 +1382,9 @@
         else if (diff === total - 2) card.classList.add('prev-far');
         else card.classList.add('hidden');
       });
+
+      // Har active student ke peeche party popper phootega
+      burstPartyPopper();
     }
 
     function startAutoSlide() {
@@ -1331,211 +1419,4 @@
       const sidebar = document.getElementById('sidebar');
       if (!sidebar.classList.contains('open')) return;
       sidebar.classList.remove('open');
-      document.getElementById('sidebarOverlay').classList.remove('open');
-      if (!fromBack && history.state && history.state.type === 'sidebar') {
-        history.back();
-      }
-    }
-
-    function forceRefresh() {
-      window.location.replace(window.location.pathname + '?t=' + Date.now());
-    }
-
-    function applyTheme(isDark) {
-      document.body.classList.toggle('dark', isDark);
-      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-    }
-
-    function toggleTheme() {
-      const isDark = !document.body.classList.contains('dark');
-      localStorage.setItem('aspire_dark_mode', isDark ? '1' : '0');
-      applyTheme(isDark);
-    }
-
-    if (localStorage.getItem('aspire_dark_mode') === '1') {
-      applyTheme(true);
-    }
-
-    function clearResults() {
-      if (confirm('Kya aap saare saved test results delete karna chahte hain?')) {
-        localStorage.removeItem('aspire_results');
-        renderAll();
-      }
-    }
-
-    function openTab(tabId, btn, fromBack = false) {
-      activeTab = tabId;
-      selectedSubject = 'All';
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => b.classList.remove('active'));
-
-      document.getElementById(tabId).classList.add('active');
-      document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
-
-      document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
-
-      const secBtn = document.getElementById('sectionActionBtn');
-      if (tabId === 'results') {
-        secBtn.textContent = '🗑️ Clear All';
-        secBtn.onclick = clearResults;
-      } else {
-        secBtn.textContent = '☰ Menu';
-        secBtn.onclick = openSidebar;
-      }
-
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebarOverlay').classList.remove('open');
-
-      if (!fromBack) {
-        history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
-      }
-
-      renderFilters();
-      renderAll();
-    }
-
-    function setSubject(subj) {
-      selectedSubject = subj;
-      renderFilters();
-      renderAll();
-    }
-
-    function viewPhoto(src) {
-      document.getElementById('modalImg').src = src;
-      document.getElementById('photoModal').style.display = 'flex';
-      history.pushState({ type: 'modal' }, '', '#photo');
-    }
-
-    document.getElementById('photoModal').addEventListener('click', function () {
-      if (this.style.display === 'flex') {
-        this.style.display = 'none';
-        if (history.state && history.state.type === 'modal') {
-          history.back();
-        }
-      }
-    });
-
-    window.addEventListener('popstate', function () {
-      const modal = document.getElementById('photoModal');
-      if (modal.style.display === 'flex') {
-        modal.style.display = 'none';
-        return;
-      }
-      const sidebar = document.getElementById('sidebar');
-      if (sidebar.classList.contains('open')) {
-        closeSidebar(true);
-        return;
-      }
-      if (activeTab !== 'tests') {
-        openTab('tests', null, true);
-      }
-    });
-
-    history.replaceState({ type: 'tab', tabId: 'tests' }, '', '#tests');
-
-    function renderFilters() {
-      const box = document.getElementById('filterPills');
-      if (activeTab === 'gallery' || activeTab === 'results') {
-        box.innerHTML = '';
-        return;
-      }
-      const list = activeTab === 'tests' ? DATA.tests : DATA.pdfs;
-      const subjects = ['All', ...new Set(list.map(i => i.subject))];
-      box.innerHTML = subjects.map(s =>
-        `<button class="pill ${selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</button>`
-      ).join('');
-    }
-
-    function renderAll() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-
-      document.getElementById('statTests').textContent = DATA.tests.length;
-      document.getElementById('statPdfs').textContent = DATA.pdfs.length;
-      document.getElementById('statPhotos').textContent = DATA.gallery.length;
-
-      document.getElementById('tickerText').textContent = DATA.tickerMessage;
-
-      const tests = DATA.tests.filter(t =>
-        (selectedSubject === 'All' || t.subject === selectedSubject) &&
-        (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q))
-      );
-      document.getElementById('testsContainer').innerHTML = tests.map(t => {
-        const meta = getSubjectMeta(t.subject, false);
-        return `
-        <div class="media-card">
-          <div class="media-cover ${meta.cls}">
-            <span class="cover-badge">${t.subject}</span>
-            <span class="cover-type">MOCK TEST</span>
-            <div class="media-icon">${meta.icon}</div>
-          </div>
-          <div class="media-body">
-            <div>
-              <h3>${t.title}</h3>
-              <p>${t.desc}</p>
-            </div>
-            <a href="${t.link}?t=${Date.now()}" class="action-btn">Start Test →</a>
-          </div>
-        </div>`;
-      }).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
-
-      const pdfs = DATA.pdfs.filter(p =>
-        (selectedSubject === 'All' || p.subject === selectedSubject) &&
-        (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q))
-      );
-      document.getElementById('pdfsContainer').innerHTML = pdfs.map(p => {
-        const meta = getSubjectMeta(p.subject, true);
-        return `
-        <div class="media-card">
-          <div class="media-cover ${meta.cls}">
-            <span class="cover-badge">${p.subject}</span>
-            <span class="cover-type">PDF NOTES</span>
-            <div class="media-icon">${meta.icon}</div>
-          </div>
-          <div class="media-body">
-            <div>
-              <h3>${p.title}</h3>
-              <p>${p.desc}</p>
-            </div>
-            <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open / Download PDF ↗</a>
-          </div>
-        </div>`;
-      }).join('') || '<p style="color:var(--muted);">Koi PDF nahi mila.</p>';
-
-      const savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]')
-        .reverse()
-        .filter(r => (r.testName || '').toLowerCase().includes(q) || (r.date || '').toLowerCase().includes(q));
-
-      document.getElementById('resultsContainer').innerHTML = savedResults.length
-        ? savedResults.map(r => `
-            <div class="card">
-              <div>
-                <span class="tag">${r.date}</span>
-                <h3>${r.testName}</h3>
-                <div class="result-metrics">
-                  <div class="metric-box">Score<strong>${r.score} / ${r.totalMarks}</strong></div>
-                  <div class="metric-box">Attempted<strong>${r.attempted} / ${r.totalQuestions}</strong></div>
-                  <div class="metric-box" style="color:#16a34a;">Right<strong>${r.correct}</strong></div>
-                  <div class="metric-box" style="color:#dc2626;">Wrong<strong>${r.wrong}</strong></div>
-                </div>
-              </div>
-            </div>
-          `).join('')
-        : '<p style="color:var(--muted);">Abhi tak koi test submit nahi kiya gaya hai.</p>';
-
-      const photos = DATA.gallery.filter(g => g.title.toLowerCase().includes(q));
-      document.getElementById('galleryContainer').innerHTML = photos.map(g => `
-        <div class="gallery-card">
-          <div class="gallery-img-wrap">
-            <img src="${g.img}" alt="${g.title}" onclick="viewPhoto('${g.img}')" />
-          </div>
-          <div class="gallery-caption">${g.title}</div>
-        </div>
-      `).join('') || '<p style="color:var(--muted);">Koi photo nahi mila.</p>';
-    }
-
-    initTopperSlider();
-    renderFilters();
-    renderAll();
-  </script>
-</body>
-</html>
+      document.get
