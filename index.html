@@ -431,6 +431,10 @@
       color: #fbbf24;
     }
 
+    .vg-carousel-wrap {
+      position: relative;
+    }
+
     .vg-carousel {
       position: relative;
       height: 270px;
@@ -440,6 +444,41 @@
       overflow: hidden;
       padding: 8px 0;
     }
+
+    .vg-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 164, 6, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      color: #b45309;
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    body.dark .vg-nav-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .vg-nav-btn:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    .vg-nav-btn.prev { left: 10px; }
+    .vg-nav-btn.next { right: 10px; }
 
     .vg-card {
       position: absolute;
@@ -847,14 +886,18 @@
       </div>
     </div>
 
-    <!-- Successful Students (Vidyagram Style Center-Spotlight Slider) -->
+    <!-- Successful Students (Vidyagram Style Center-Spotlight Slider with Left/Right Buttons) -->
     <section class="toppers-section">
       <div class="toppers-header">
         <div class="toppers-title">Students who <span>made it</span></div>
         <span class="toppers-badge">🏆 Achievers</span>
       </div>
 
-      <div class="vg-carousel" id="topperSlider"></div>
+      <div class="vg-carousel-wrap">
+        <button class="vg-nav-btn prev" onclick="moveVgSlide(-1)" aria-label="Previous student">‹</button>
+        <div class="vg-carousel" id="topperSlider"></div>
+        <button class="vg-nav-btn next" onclick="moveVgSlide(1)" aria-label="Next student">›</button>
+      </div>
 
       <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
     </section>
@@ -908,8 +951,8 @@
       toppers: [
         {
           exam: "RAILWAY ALP",
-          name: "Rahul vatsa",
-          img: "rahul alp.jpg"
+          name: "Rahul Kumar",
+          img: "https://picsum.photos/seed/aspire1/500/600"
         },
         {
           exam: "SSC CGL 2024",
@@ -1042,7 +1085,7 @@
     function initTopperSlider() {
       const sliderBox = document.getElementById('topperSlider');
       if (!DATA.toppers || !DATA.toppers.length) {
-        sliderBox.parentElement.style.display = 'none';
+        sliderBox.parentElement.parentElement.style.display = 'none';
         return;
       }
 
@@ -1076,6 +1119,13 @@
         updateVgCards();
         restartAutoSlide();
       }
+    }
+
+    function moveVgSlide(step) {
+      if (!shuffledToppers.length) return;
+      currentSlide = (currentSlide + step + shuffledToppers.length) % shuffledToppers.length;
+      updateVgCards();
+      restartAutoSlide();
     }
 
     function updateVgCards() {
