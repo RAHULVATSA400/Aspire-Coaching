@@ -379,157 +379,177 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* ===== SUCCESSFUL STUDENTS AUTO SLIDER ===== */
-    .toppers-section { margin-bottom: 22px; }
+    /* ===== VIDYAGRAM STYLE: STUDENTS WHO MADE IT ===== */
+    .toppers-section {
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, #fffdf2 0%, #ffffff 100%);
+      border: 1px solid rgba(217, 164, 6, 0.22);
+      border-radius: 24px;
+      padding: 18px 0 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    body.dark .toppers-section {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, #0f172a 100%);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
 
     .toppers-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 2px;
+      padding: 0 16px 14px;
     }
 
     .toppers-title {
-      font-size: 1.02rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toppers-title span {
+      color: #b45309;
+    }
+
+    body.dark .toppers-title span {
+      color: #fbbf24;
     }
 
     .toppers-badge {
-      background: var(--accent-grad);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .slider-container {
-      position: relative;
-      overflow: hidden;
-      border-radius: 22px;
       background: var(--surface-solid);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .slider-track {
-      display: flex;
-      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-      will-change: transform;
-    }
-
-    .slide {
-      min-width: 100%;
-      position: relative;
-      height: 240px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    @media (min-width: 640px) {
-      .slide { height: 290px; }
-    }
-
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    .slide-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.22) 55%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px 18px 28px;
-      color: #fff;
-    }
-
-    .slide-tag {
-      display: inline-block;
-      width: fit-content;
-      background: var(--accent-grad);
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 4px 10px;
+      border: 1px solid rgba(217, 164, 6, 0.35);
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
-    .slide-overlay h3 {
-      font-size: 1.15rem;
-      font-weight: 900;
-      line-height: 1.25;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    body.dark .toppers-badge {
+      color: #fbbf24;
     }
 
-    .slide-overlay p {
-      font-size: 0.82rem;
-      opacity: 0.92;
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .slider-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
+    .vg-carousel {
+      position: relative;
+      height: 270px;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 3;
-      transition: background 0.2s ease;
+      overflow: hidden;
+      padding: 8px 0;
     }
 
-    .slider-btn:hover { background: rgba(15, 23, 42, 0.8); }
-    .slider-btn.prev { left: 10px; }
-    .slider-btn.next { right: 10px; }
-
-    .slider-dots {
+    .vg-card {
       position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-
-    .s-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.48);
-      border: none;
+      width: 152px;
+      background: var(--surface-solid);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.55s ease,
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
       cursor: pointer;
-      transition: all 0.25s ease;
-      padding: 0;
+      user-select: none;
     }
 
-    .s-dot.active { width: 22px; background: #f59e0b; }
+    .vg-card img {
+      width: 100%;
+      height: 158px;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .vg-card-info {
+      padding: 10px 8px 12px;
+      text-align: center;
+      background: var(--surface-solid);
+    }
+
+    .vg-exam {
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: #b45309;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.dark .vg-exam {
+      color: #fbbf24;
+    }
+
+    .vg-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vg-card.active {
+      transform: translateX(0) scale(1.13);
+      z-index: 5;
+      opacity: 1;
+      border-color: #eab308;
+      box-shadow: 0 14px 30px rgba(234, 179, 8, 0.28);
+    }
+
+    .vg-card.prev {
+      transform: translateX(-122%) scale(0.92);
+      z-index: 3;
+      opacity: 0.92;
+    }
+
+    .vg-card.next {
+      transform: translateX(122%) scale(0.92);
+      z-index: 3;
+      opacity: 0.92;
+    }
+
+    .vg-card.prev-far {
+      transform: translateX(-230%) scale(0.8);
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .vg-card.next-far {
+      transform: translateX(230%) scale(0.8);
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .vg-card.hidden {
+      transform: scale(0.7);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .vg-see-all {
+      display: block;
+      width: calc(100% - 32px);
+      margin: 12px auto 0;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
 
     .current-section-bar {
       display: flex;
@@ -827,18 +847,16 @@
       </div>
     </div>
 
-    <!-- Successful Students Auto Slider -->
+    <!-- Successful Students (Vidyagram Style Center-Spotlight Slider) -->
     <section class="toppers-section">
       <div class="toppers-header">
-        <div class="toppers-title">🏆 Our Successful Students</div>
-        <span class="toppers-badge">Selected</span>
+        <div class="toppers-title">Students who <span>made it</span></div>
+        <span class="toppers-badge">🏆 Achievers</span>
       </div>
-      <div class="slider-container" id="topperSlider">
-        <div class="slider-track" id="sliderTrack"></div>
-        <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Previous slide">‹</button>
-        <button class="slider-btn next" onclick="moveSlide(1)" aria-label="Next slide">›</button>
-        <div class="slider-dots" id="sliderDots"></div>
-      </div>
+
+      <div class="vg-carousel" id="topperSlider"></div>
+
+      <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
     </section>
 
     <div class="current-section-bar">
@@ -889,64 +907,54 @@
       // 🏆 10 Successful Students (Example / Demo online photos ke saath)
       toppers: [
         {
-          badge: "Selected • Railway ALP",
+          exam: "RAILWAY ALP",
           name: "Rahul vatsa",
-          exam: "ALP CBT-2 Final Selection",
           img: "rahul alp.jpg"
         },
         {
-          badge: "Selected • SSC CGL",
+          exam: "SSC CGL 2024",
           name: "Priya Kumari",
-          exam: "SSC CGL Qualified",
-          img: "https://picsum.photos/seed/aspire2/900/500"
+          img: "https://picsum.photos/seed/aspire2/500/600"
         },
         {
-          badge: "Selected • Railway Group D",
+          exam: "RRB GROUP D",
           name: "Amit Kumar",
-          exam: "RRB Group D Final Merit",
-          img: "https://picsum.photos/seed/aspire3/900/500"
+          img: "https://picsum.photos/seed/aspire3/500/600"
         },
         {
-          badge: "Top Scorer • Aspire",
+          exam: "QUIZ WINNER",
           name: "Anjali Singh",
-          exam: "Monthly Mega Quiz Winner",
-          img: "https://picsum.photos/seed/aspire4/900/500"
+          img: "https://picsum.photos/seed/aspire4/500/600"
         },
         {
-          badge: "Selected • SSC GD",
+          exam: "SSC GD",
           name: "Vikash Mahato",
-          exam: "SSC GD Final Selection",
-          img: "https://picsum.photos/seed/aspire5/900/500"
+          img: "https://picsum.photos/seed/aspire5/500/600"
         },
         {
-          badge: "Selected • JSSC",
+          exam: "JSSC QUALIFIED",
           name: "Neha Verma",
-          exam: "JSSC Exam Qualified",
-          img: "https://picsum.photos/seed/aspire6/900/500"
+          img: "https://picsum.photos/seed/aspire6/500/600"
         },
         {
-          badge: "Selected • Railway Technician",
+          exam: "RRB TECHNICIAN",
           name: "Saurabh Yadav",
-          exam: "RRB Technician Selection",
-          img: "https://picsum.photos/seed/aspire7/900/500"
+          img: "https://picsum.photos/seed/aspire7/500/600"
         },
         {
-          badge: "Selected • Bihar Police",
+          exam: "BIHAR POLICE",
           name: "Pooja Sharma",
-          exam: "Constable Final Selection",
-          img: "https://picsum.photos/seed/aspire8/900/500"
+          img: "https://picsum.photos/seed/aspire8/500/600"
         },
         {
-          badge: "Topper • Science",
+          exam: "SCIENCE TOPPER",
           name: "Deepak Kumar",
-          exam: "Mock Test Series Rank 1",
-          img: "https://picsum.photos/seed/aspire9/900/500"
+          img: "https://picsum.photos/seed/aspire9/500/600"
         },
         {
-          badge: "Selected • SSC MTS",
+          exam: "SSC MTS",
           name: "Rani Kumari",
-          exam: "SSC MTS Final Selection",
-          img: "https://picsum.photos/seed/aspire10/900/500"
+          img: "https://picsum.photos/seed/aspire10/500/600"
         }
       ],
 
@@ -1026,37 +1034,32 @@
     let activeTab = 'tests';
     let selectedSubject = 'All';
 
-    // ===== TOPPERS RANDOM AUTO SLIDER =====
+    // ===== VIDYAGRAM STYLE AUTO SLIDER =====
     let currentSlide = 0;
     let slideTimer = null;
+    let shuffledToppers = [];
 
     function initTopperSlider() {
-      const track = document.getElementById('sliderTrack');
-      const dotsBox = document.getElementById('sliderDots');
       const sliderBox = document.getElementById('topperSlider');
-
       if (!DATA.toppers || !DATA.toppers.length) {
         sliderBox.parentElement.style.display = 'none';
         return;
       }
 
-      const shuffledToppers = [...DATA.toppers].sort(() => Math.random() - 0.5);
+      // Har baar random order mein show karein
+      shuffledToppers = [...DATA.toppers].sort(() => Math.random() - 0.5);
 
-      track.innerHTML = shuffledToppers.map(s => `
-        <div class="slide" onclick="viewPhoto('${s.img}')">
+      sliderBox.innerHTML = shuffledToppers.map((s, i) => `
+        <div class="vg-card" data-idx="${i}" onclick="onVgCardClick(${i})">
           <img src="${s.img}" alt="${s.name}" />
-          <div class="slide-overlay">
-            <span class="slide-tag">${s.badge}</span>
-            <h3>${s.name}</h3>
-            <p>${s.exam}</p>
+          <div class="vg-card-info">
+            <div class="vg-exam">${s.exam}</div>
+            <div class="vg-name">${s.name}</div>
           </div>
         </div>
       `).join('');
 
-      dotsBox.innerHTML = shuffledToppers.map((_, i) =>
-        `<button class="s-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}"></button>`
-      ).join('');
-
+      updateVgCards();
       startAutoSlide();
 
       sliderBox.addEventListener('mouseenter', stopAutoSlide);
@@ -1065,34 +1068,38 @@
       sliderBox.addEventListener('touchend', startAutoSlide, { passive: true });
     }
 
-    function updateSlider() {
-      const track = document.getElementById('sliderTrack');
-      track.style.transform = `translateX(-${currentSlide * 100}%)`;
-      document.querySelectorAll('.s-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === currentSlide);
+    function onVgCardClick(index) {
+      if (index === currentSlide) {
+        viewPhoto(shuffledToppers[index].img);
+      } else {
+        currentSlide = index;
+        updateVgCards();
+        restartAutoSlide();
+      }
+    }
+
+    function updateVgCards() {
+      const total = shuffledToppers.length;
+      document.querySelectorAll('.vg-card').forEach((card, i) => {
+        card.className = 'vg-card';
+        const diff = (i - currentSlide + total) % total;
+
+        if (diff === 0) card.classList.add('active');
+        else if (diff === 1) card.classList.add('next');
+        else if (diff === total - 1) card.classList.add('prev');
+        else if (diff === 2) card.classList.add('next-far');
+        else if (diff === total - 2) card.classList.add('prev-far');
+        else card.classList.add('hidden');
       });
     }
 
-    function moveSlide(step) {
-      const total = DATA.toppers.length;
-      currentSlide = (currentSlide + step + total) % total;
-      updateSlider();
-      restartAutoSlide();
-    }
-
-    function goToSlide(index) {
-      currentSlide = index;
-      updateSlider();
-      restartAutoSlide();
-    }
-
     function startAutoSlide() {
-      if (DATA.toppers.length <= 1) return;
+      if (shuffledToppers.length <= 1) return;
       stopAutoSlide();
       slideTimer = setInterval(() => {
-        currentSlide = (currentSlide + 1) % DATA.toppers.length;
-        updateSlider();
-      }, 3500);
+        currentSlide = (currentSlide + 1) % shuffledToppers.length;
+        updateVgCards();
+      }, 3000);
     }
 
     function stopAutoSlide() {
