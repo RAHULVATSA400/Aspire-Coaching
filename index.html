@@ -59,9 +59,186 @@
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 96px;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
+
+    .hidden { display: none !important; }
+
+    /* ===== LOGIN / SIGNUP / FORGOT & LOGOUT SCREENS ===== */
+    #authScreen,
+    #logoutScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+      color: #0f172a;
+    }
+
+    body.dark .auth-card {
+      background: rgba(15, 23, 42, 0.92);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #f8fafc;
+    }
+
+    .auth-brand { text-align: center; margin-bottom: 20px; }
+    .auth-brand img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4f46e5;
+      background: #fff;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+    .auth-brand h1 { font-size: 1.15rem; font-weight: 900; }
+    .auth-brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(148, 163, 184, 0.2);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--primary-grad);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-wrap input { padding-right: 46px; }
+
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 6px;
+      line-height: 1;
+      color: var(--muted);
+      border-radius: 8px;
+    }
+    .toggle-pass:active { transform: scale(0.92); }
+
+    .forgot-link-wrap {
+      text-align: right;
+      margin: -4px 0 12px;
+    }
+    .forgot-link {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      background: var(--primary-grad);
+      color: #fff;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 10px 20px -6px rgba(79, 70, 229, 0.5);
+    }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .auth-msg {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 20px;
+    }
+    .auth-msg.error { color: #dc2626; }
+    .auth-msg.success { color: #16a34a; }
+
+    .logout-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+    }
+
+    .logout-name {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* ===== PORTAL WRAPPER ===== */
+    #portalScreen { padding-bottom: 105px; }
 
     /* ===== SIDEBAR ===== */
     .sidebar-overlay {
@@ -74,7 +251,6 @@
       pointer-events: none;
       transition: opacity 0.28s ease;
     }
-
     .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
 
     .sidebar {
@@ -94,7 +270,6 @@
       flex-direction: column;
       overflow: hidden;
     }
-
     .sidebar.open { transform: translateX(0); }
 
     .sidebar-banner {
@@ -106,7 +281,6 @@
       justify-content: space-between;
       gap: 10px;
     }
-
     .sidebar-brand { display: flex; align-items: center; gap: 12px; }
     .sidebar-brand img {
       width: 46px;
@@ -134,6 +308,15 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
+    .sidebar-user {
+      padding: 12px 16px;
+      background: rgba(79, 70, 229, 0.08);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .sidebar-user strong { display: block; font-size: 0.9rem; color: var(--text); }
+    .sidebar-user span { color: var(--muted); font-size: 0.75rem; }
 
     .sidebar-menu {
       padding: 16px 12px;
@@ -169,7 +352,6 @@
       gap: 12px;
       transition: all 0.2s ease;
     }
-
     .tab-btn .nav-icon {
       width: 34px;
       height: 34px;
@@ -180,7 +362,6 @@
       justify-content: center;
       font-size: 1.05rem;
     }
-
     .tab-btn:hover { background: rgba(79, 70, 229, 0.08); }
     .tab-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
     .tab-btn.active .nav-icon { background: rgba(255, 255, 255, 0.2); }
@@ -208,6 +389,11 @@
       align-items: center;
       gap: 8px;
     }
+    .sidebar-action.logout {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.25);
+      background: rgba(220, 38, 38, 0.06);
+    }
 
     /* ===== HERO ===== */
     .hero {
@@ -220,7 +406,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .hero::before,
     .hero::after {
       content: "";
@@ -242,7 +427,6 @@
       position: relative;
       z-index: 2;
     }
-
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .menu-toggle-btn {
       background: rgba(255, 255, 255, 0.18);
@@ -259,7 +443,6 @@
       flex-shrink: 0;
       backdrop-filter: blur(6px);
     }
-
     .logo-img {
       width: 44px;
       height: 44px;
@@ -270,7 +453,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       flex-shrink: 0;
     }
-
     .brand-text { min-width: 0; }
     .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand p { font-size: 0.72rem; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -284,7 +466,6 @@
       position: relative;
       z-index: 2;
     }
-
     .stat-pill {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.26);
@@ -293,7 +474,6 @@
       padding: 13px 10px;
       text-align: center;
     }
-
     .stat-pill h2 { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
     .stat-pill span { font-size: 0.7rem; opacity: 0.92; font-weight: 600; }
 
@@ -319,7 +499,6 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-
     .live-badge {
       background: var(--accent-grad);
       color: #fff;
@@ -335,7 +514,6 @@
       gap: 6px;
       box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);
     }
-
     .dot {
       width: 7px;
       height: 7px;
@@ -343,12 +521,10 @@
       border-radius: 50%;
       animation: pulse 1.2s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.35; transform: scale(0.75); }
     }
-
     .marquee-wrap { overflow: hidden; white-space: nowrap; flex: 1; }
     .marquee-text {
       display: inline-block;
@@ -362,7 +538,7 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* ===== VIDYAGRAM STYLE: STUDENTS WHO MADE IT ===== */
+    /* ===== TOPPERS SECTION ===== */
     .toppers-section {
       margin-bottom: 24px;
       background: linear-gradient(180deg, #fffdf2 0%, #ffffff 100%);
@@ -372,33 +548,19 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
-
     body.dark .toppers-section {
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, #0f172a 100%);
       border-color: rgba(245, 158, 11, 0.28);
     }
-
     .toppers-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 16px 14px;
     }
-
-    .toppers-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .toppers-title span {
-      color: #b45309;
-    }
-
-    body.dark .toppers-title span {
-      color: #fbbf24;
-    }
-
+    .toppers-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .toppers-title span { color: #b45309; }
+    body.dark .toppers-title span { color: #fbbf24; }
     .toppers-badge {
       background: var(--surface-solid);
       border: 1px solid rgba(217, 164, 6, 0.35);
@@ -409,16 +571,9 @@
       border-radius: 999px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
+    body.dark .toppers-badge { color: #fbbf24; }
 
-    body.dark .toppers-badge {
-      color: #fbbf24;
-    }
-
-    .vg-carousel-wrap {
-      position: relative;
-    }
-
-    /* ===== PARTY POPPER CONFETTI CANVAS BEHIND ACTIVE STUDENT ===== */
+    .vg-carousel-wrap { position: relative; }
     #confettiCanvas {
       position: absolute;
       inset: 0;
@@ -427,7 +582,6 @@
       pointer-events: none;
       z-index: 4;
     }
-
     .vg-carousel {
       position: relative;
       height: 270px;
@@ -437,7 +591,6 @@
       overflow: hidden;
       padding: 8px 0;
     }
-
     .vg-nav-btn {
       position: absolute;
       top: 50%;
@@ -459,17 +612,12 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
       transition: transform 0.15s ease, background 0.2s ease;
     }
-
     body.dark .vg-nav-btn {
       background: rgba(15, 23, 42, 0.9);
       color: #fbbf24;
       border-color: rgba(245, 158, 11, 0.45);
     }
-
-    .vg-nav-btn:active {
-      transform: translateY(-50%) scale(0.92);
-    }
-
+    .vg-nav-btn:active { transform: translateY(-50%) scale(0.92); }
     .vg-nav-btn.prev { left: 10px; }
     .vg-nav-btn.next { right: 10px; }
 
@@ -488,7 +636,6 @@
       cursor: pointer;
       user-select: none;
     }
-
     .vg-card img {
       width: 100%;
       height: 158px;
@@ -497,13 +644,7 @@
       display: block;
       background: #e2e8f0;
     }
-
-    .vg-card-info {
-      padding: 10px 8px 12px;
-      text-align: center;
-      background: var(--surface-solid);
-    }
-
+    .vg-card-info { padding: 10px 8px 12px; text-align: center; background: var(--surface-solid); }
     .vg-exam {
       font-size: 0.63rem;
       font-weight: 800;
@@ -515,11 +656,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    body.dark .vg-exam {
-      color: #fbbf24;
-    }
-
+    body.dark .vg-exam { color: #fbbf24; }
     .vg-name {
       font-size: 0.86rem;
       font-weight: 800;
@@ -536,37 +673,11 @@
       border-color: #eab308;
       box-shadow: 0 14px 30px rgba(234, 179, 8, 0.28);
     }
-
-    .vg-card.prev {
-      transform: translateX(-122%) scale(0.92);
-      z-index: 3;
-      opacity: 0.92;
-    }
-
-    .vg-card.next {
-      transform: translateX(122%) scale(0.92);
-      z-index: 3;
-      opacity: 0.92;
-    }
-
-    .vg-card.prev-far {
-      transform: translateX(-230%) scale(0.8);
-      z-index: 1;
-      opacity: 0.45;
-    }
-
-    .vg-card.next-far {
-      transform: translateX(230%) scale(0.8);
-      z-index: 1;
-      opacity: 0.45;
-    }
-
-    .vg-card.hidden {
-      transform: scale(0.7);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
+    .vg-card.prev { transform: translateX(-122%) scale(0.92); z-index: 3; opacity: 0.92; }
+    .vg-card.next { transform: translateX(122%) scale(0.92); z-index: 3; opacity: 0.92; }
+    .vg-card.prev-far { transform: translateX(-230%) scale(0.8); z-index: 1; opacity: 0.45; }
+    .vg-card.next-far { transform: translateX(230%) scale(0.8); z-index: 1; opacity: 0.45; }
+    .vg-card.hidden { transform: scale(0.7); opacity: 0; pointer-events: none; z-index: 0; }
 
     .vg-see-all {
       display: block;
@@ -590,7 +701,6 @@
       margin-bottom: 12px;
       padding: 0 2px;
     }
-
     .current-section-title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.2px; }
 
     .mini-action-btn {
@@ -619,11 +729,7 @@
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .search-box input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
 
     .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
@@ -641,7 +747,6 @@
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
     }
-
     .pill.active {
       background: var(--primary-grad);
       color: #fff;
@@ -655,64 +760,99 @@
       gap: 15px;
     }
 
+    /* ===== ABOUT US CARD WITH COACHING BACKGROUND IMAGE ===== */
+    .about-hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px 20px;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .about-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.42) 0%,
+        rgba(15, 23, 42, 0.78) 60%,
+        rgba(15, 23, 42, 0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .about-content { position: relative; z-index: 2; }
+    .about-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #fff;
+      background: #fff;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .about-content h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 4px; }
+    .about-tagline { font-size: 0.85rem; font-weight: 700; color: #fde047; margin-bottom: 12px; }
+    .about-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(248, 250, 252, 0.94);
+      margin-bottom: 16px;
+    }
+    .about-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .about-info-box {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+    }
+    .about-info-box strong {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fde047;
+      margin-bottom: 2px;
+    }
+
     /* ===== 2 TESTS & 2 PDFs PER ROW (SIDE BY SIDE) ===== */
     #testsContainer,
     #pdfsContainer {
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     #testsContainer .media-cover,
-    #pdfsContainer .media-cover {
-      height: 112px;
-    }
-
+    #pdfsContainer .media-cover { height: 112px; }
     #testsContainer .media-icon,
-    #pdfsContainer .media-icon {
-      font-size: 2.5rem;
-    }
-
+    #pdfsContainer .media-icon { font-size: 2.5rem; }
     #testsContainer .cover-badge,
-    #pdfsContainer .cover-badge {
-      top: 8px;
-      left: 8px;
-      font-size: 0.6rem;
-      padding: 3px 8px;
-    }
-
+    #pdfsContainer .cover-badge { top: 8px; left: 8px; font-size: 0.6rem; padding: 3px 8px; }
     #testsContainer .cover-type,
-    #pdfsContainer .cover-type {
-      top: 8px;
-      right: 8px;
-      font-size: 0.56rem;
-      padding: 3px 7px;
-    }
-
+    #pdfsContainer .cover-type { top: 8px; right: 8px; font-size: 0.56rem; padding: 3px 7px; }
     #testsContainer .media-body,
-    #pdfsContainer .media-body {
-      padding: 11px 11px 12px;
-      gap: 9px;
-    }
-
+    #pdfsContainer .media-body { padding: 11px 11px 12px; gap: 9px; }
     #testsContainer .media-body h3,
-    #pdfsContainer .media-body h3 {
-      font-size: 0.84rem;
-      line-height: 1.3;
-      margin-bottom: 4px;
-    }
-
+    #pdfsContainer .media-body h3 { font-size: 0.84rem; line-height: 1.3; margin-bottom: 4px; }
     #testsContainer .media-body p,
-    #pdfsContainer .media-body p {
-      font-size: 0.71rem;
-      line-height: 1.35;
-    }
-
+    #pdfsContainer .media-body p { font-size: 0.71rem; line-height: 1.35; }
     #testsContainer .action-btn,
-    #pdfsContainer .action-btn {
-      padding: 9px 10px;
-      font-size: 0.76rem;
-      border-radius: 11px;
-    }
+    #pdfsContainer .action-btn { padding: 9px 10px; font-size: 0.76rem; border-radius: 11px; }
 
     .new-badge {
       position: absolute;
@@ -747,10 +887,8 @@
       justify-content: space-between;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
-    /* ===== GALLERY-STYLE VISUAL CARDS FOR TESTS & PDFs ===== */
     .media-card {
       background: var(--surface-solid);
       border: 1px solid var(--border);
@@ -761,11 +899,7 @@
       flex-direction: column;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-
-    .media-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
+    .media-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 
     .media-cover {
       height: 155px;
@@ -776,7 +910,6 @@
       overflow: hidden;
       color: #fff;
     }
-
     .media-cover::before,
     .media-cover::after {
       content: "";
@@ -800,10 +933,7 @@
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
       transition: transform 0.35s ease;
     }
-
-    .media-card:hover .media-icon {
-      transform: scale(1.12) rotate(-4deg);
-    }
+    .media-card:hover .media-icon { transform: scale(1.12) rotate(-4deg); }
 
     .cover-badge {
       position: absolute;
@@ -821,7 +951,6 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-
     .cover-type {
       position: absolute;
       top: 12px;
@@ -844,29 +973,10 @@
       flex: 1;
       gap: 12px;
     }
+    .media-body h3 { font-size: 1rem; font-weight: 800; line-height: 1.35; margin-bottom: 5px; color: var(--text); }
+    .media-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin: 0; }
 
-    .media-body h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
-    .media-body p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin: 0;
-    }
-
-    .form-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
+    .form-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .form-date-pill {
       display: inline-block;
       font-size: 0.72rem;
@@ -876,11 +986,7 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-
-    body.dark .form-date-pill {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.2);
-    }
+    body.dark .form-date-pill { color: #fca5a5; background: rgba(239, 68, 68, 0.2); }
 
     .tag {
       display: inline-block;
@@ -895,7 +1001,6 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-
     body.dark .tag { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
     .card h3 { font-size: 1.03rem; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
     .card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
@@ -915,7 +1020,6 @@
       box-shadow: var(--shadow-glow);
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
-
     .action-btn:active { transform: scale(0.97); }
 
     .result-metrics {
@@ -924,22 +1028,12 @@
       gap: 8px;
       margin-top: 8px;
     }
-
-    .metric-box {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 0.78rem;
-    }
+    .metric-box { background: var(--bg); border-radius: 12px; padding: 9px 10px; font-size: 0.78rem; }
     .metric-box strong { display: block; font-size: 0.96rem; margin-top: 2px; }
 
     /* ===== 2 PHOTOS PER ROW (SIDE BY SIDE) FOR GALLERY ===== */
-    #galleryContainer {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    #galleryContainer { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
-    /* ===== SOFT / HALKAA YELLOW GLOWING PHOTO GALLERY ===== */
     .gallery-card {
       background: linear-gradient(180deg, #fffef7 0%, #ffffff 100%);
       border: 1.5px solid rgba(250, 204, 21, 0.35);
@@ -950,7 +1044,6 @@
         inset 0 0 10px rgba(250, 204, 21, 0.16);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-
     body.dark .gallery-card {
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, #0f172a 100%);
       border-color: rgba(250, 204, 21, 0.28);
@@ -958,7 +1051,6 @@
         0 6px 16px rgba(245, 158, 11, 0.10),
         inset 0 0 12px rgba(250, 204, 21, 0.14);
     }
-
     .gallery-card:hover {
       transform: translateY(-3px);
       border-color: rgba(250, 204, 21, 0.6);
@@ -967,13 +1059,7 @@
         inset 0 0 14px rgba(250, 204, 21, 0.24);
     }
 
-    .gallery-img-wrap {
-      position: relative;
-      overflow: hidden;
-      height: 145px;
-      background: #e2e8f0;
-    }
-
+    .gallery-img-wrap { position: relative; overflow: hidden; height: 145px; background: #e2e8f0; }
     .gallery-img-wrap::after {
       content: "";
       position: absolute;
@@ -1002,19 +1088,8 @@
       pointer-events: none;
     }
 
-    .gallery-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      cursor: pointer;
-      transition: transform 0.35s ease;
-      display: block;
-    }
-
-    .gallery-card:hover img {
-      transform: scale(1.04);
-    }
-
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.35s ease; display: block; }
+    .gallery-card:hover img { transform: scale(1.04); }
     .gallery-caption {
       padding: 10px 8px;
       font-size: 0.78rem;
@@ -1027,90 +1102,145 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== BOTTOM NAV (NO WHITE BOX - 5 FLOATING CIRCLES + BOUNCE & GLOW) ===== */
-    .bottom-nav {
+    /* ===== SINGLE FLOATING LOGO FAB + ROUND SEMI-CIRCLE POPUP MENU ===== */
+    .fab-backdrop {
       position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 16px);
-      max-width: 540px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      backdrop-filter: none;
-      padding: 6px 6px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      justify-items: center;
-      gap: 4px;
-      z-index: 900;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(2px);
+      z-index: 895;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .fab-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .bnav-btn {
-      position: relative;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      color: var(--muted);
+    .fab-nav-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fab-popup-menu {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .fab-item {
+      position: absolute;
+      left: -27px;
+      bottom: -27px;
       width: 54px;
       height: 54px;
-      padding: 0;
       border-radius: 50%;
-      font-size: 0.6rem;
-      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      padding: 0;
+      font-size: 0.56rem;
+      font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.22);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      transform: translate(0, 0) scale(0.3);
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.32);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background 0.2s ease;
     }
 
-    .bnav-btn span.ico {
-      font-size: 1.08rem;
+    .fab-item span.f-ico {
+      font-size: 1.15rem;
       line-height: 1;
+    }
+
+    .fab-item:active {
+      filter: brightness(0.95);
+    }
+
+    .fab-item.active {
+      background: var(--primary-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.65);
+    }
+
+    .fab-nav-wrap.open .fab-item {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .fab-nav-wrap.open .fab-item:nth-child(1) {
+      transform: translate(-102px, -22px) scale(1);
+      transition-delay: 0.02s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(2) {
+      transform: translate(-62px, -84px) scale(1);
+      transition-delay: 0.06s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(3) {
+      transform: translate(0px, -108px) scale(1);
+      transition-delay: 0.10s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(4) {
+      transform: translate(62px, -84px) scale(1);
+      transition-delay: 0.14s;
+    }
+    .fab-nav-wrap.open .fab-item:nth-child(5) {
+      transform: translate(102px, -22px) scale(1);
+      transition-delay: 0.18s;
+    }
+
+    .fab-main-btn {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: var(--primary-grad);
+      padding: 3px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px -6px rgba(79, 70, 229, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .bnav-btn.active {
-      background: var(--primary-grad);
-      border-color: transparent;
-      color: #fff;
+    .fab-main-btn img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      transform: translateY(-10px) scale(1.08);
-      box-shadow: 0 14px 26px -6px rgba(79, 70, 229, 0.6);
-      animation: navBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      object-fit: cover;
+      background: #fff;
     }
 
-    .bnav-btn.active span.ico {
-      transform: scale(1.18);
-      animation: iconPop 0.45s ease;
+    .fab-nav-wrap.open .fab-main-btn {
+      transform: scale(1.08) rotate(360deg);
     }
 
-    .bnav-btn.active::after {
+    .fab-main-btn::after {
       content: "";
       position: absolute;
-      inset: -4px;
+      inset: -5px;
       border-radius: 50%;
       border: 2px solid rgba(99, 102, 241, 0.55);
       animation: navRingPulse 1.8s ease-out infinite;
       pointer-events: none;
-    }
-
-    @keyframes navBounce {
-      0%   { transform: translateY(2px) scale(0.86); }
-      55%  { transform: translateY(-14px) scale(1.12); }
-      100% { transform: translateY(-10px) scale(1.08); }
-    }
-
-    @keyframes iconPop {
-      0%   { transform: scale(0.8) rotate(-10deg); }
-      50%  { transform: scale(1.3) rotate(6deg); }
-      100% { transform: scale(1.18) rotate(0deg); }
     }
 
     @keyframes navRingPulse {
@@ -1129,16 +1259,10 @@
       padding: 20px;
       backdrop-filter: blur(4px);
     }
-    .modal img {
-      max-width: 100%;
-      max-height: 85vh;
-      border-radius: 18px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
+    .modal img { max-width: 100%; max-height: 85vh; border-radius: 18px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
 
     .section { display: none; animation: fadeIn 0.25s ease; }
     .section.active { display: block; }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1147,322 +1271,465 @@
 </head>
 <body>
 
-  <!-- Sidebar Overlay -->
-  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-
-  <!-- Sidebar Menu -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-banner">
-      <div class="sidebar-brand">
+  <!-- ================= LOGIN / SIGNUP / FORGOT SCREEN ================= -->
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
         <img src="aspire logo.png" alt="Logo" />
-        <div>
-          <h2>ASPIRE PORTAL</h2>
-          <span>Official Learning App</span>
+        <h1>ASPIRE COACHING CENTRE</h1>
+        <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabLogin" onclick="switchAuthMode('login')">Login</button>
+        <button type="button" class="auth-tab-btn" id="tabSignup" onclick="switchAuthMode('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="loginMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Apna password daalein" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <div class="forgot-link-wrap">
+          <button type="button" class="forgot-link" onclick="switchAuthMode('forgot')">Forgot Password?</button>
+        </div>
+        <button type="submit" class="submit-btn">Login Karein →</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Apna poora naam likhein" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="signupMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Create Password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPassword" placeholder="Kam se kam 4 characters" minlength="4" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword('signupPassword', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Account Banayein →</button>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgotForm" class="hidden" onsubmit="handleForgotPassword(event)">
+        <div class="form-group">
+          <label>Registered Mobile Number</label>
+          <input type="tel" id="forgotMobile" placeholder="10 digit mobile number" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Registered Full Name</label>
+          <input type="text" id="forgotName" placeholder="Jo naam Sign Up mein diya tha" required />
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <div class="password-wrap">
+            <input type="password" id="forgotNewPassword" placeholder="Naya password (min 4 chars)" minlength="4" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword('forgotNewPassword', this)" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Reset Password →</button>
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" class="forgot-link" onclick="switchAuthMode('login')">← Back to Login</button>
+        </div>
+      </form>
+
+      <div id="authMsg" class="auth-msg"></div>
+    </div>
+  </div>
+
+  <!-- ================= LOGOUT SCREEN ================= -->
+  <div id="logoutScreen" class="hidden">
+    <div class="auth-card" style="text-align:center;">
+      <div class="auth-brand" style="margin-bottom:14px;">
+        <img src="aspire logo.png" alt="Logo" />
+      </div>
+      <div class="logout-icon">👋</div>
+      <h1 style="font-size:1.22rem; font-weight:900; margin-bottom:6px;">Successfully Logged Out</h1>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:18px; line-height:1.45;">
+        Dhanyawad <span id="logoutUserName" class="logout-name">Student</span>!<br />
+        Aap apne Aspire Portal se safely logout ho chuke hain.
+      </p>
+      <button type="button" class="submit-btn" onclick="goToLoginFromLogout()">
+        Wapas Login Karein →
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN COACHING PORTAL ================= -->
+  <div id="portalScreen" class="hidden">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-banner">
+        <div class="sidebar-brand">
+          <img src="aspire logo.png" alt="Logo" />
+          <div>
+            <h2>ASPIRE PORTAL</h2>
+            <span>Official Learning App</span>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="sidebar-user">
+        <strong id="sidebarUserName">Student</strong>
+        <span id="sidebarUserMobile"></span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="sidebar-label">Main Menu</div>
+        <button class="tab-btn active" data-tab="tests" onclick="openTab('tests', this)">
+          <span class="nav-icon">📝</span> Test Series
+        </button>
+        <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
+          <span class="nav-icon">📄</span> PDF Notes
+        </button>
+        <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
+          <span class="nav-icon">📋</span> Recent Forms
+        </button>
+        <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
+          <span class="nav-icon">🖼️</span> Photo Gallery
+        </button>
+        <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
+          <span class="nav-icon">📊</span> My Results
+        </button>
+        <button class="tab-btn" data-tab="about" onclick="openTab('about', this)">
+          <span class="nav-icon">ℹ️</span> About Us
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action" onclick="forceRefresh()">↻ Refresh Portal</button>
+        <button class="sidebar-action" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <button class="sidebar-action logout" onclick="logoutUser()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <header class="hero">
+      <div class="nav-bar">
+        <div class="brand">
+          <button class="menu-toggle-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+          <img src="aspire logo.png" alt="Logo" class="logo-img" />
+          <div class="brand-text">
+            <h1>ASPIRE COACHING CENTRE</h1>
+            <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
+          </div>
         </div>
       </div>
-      <button class="close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
-    </div>
 
-    <nav class="sidebar-menu">
-      <div class="sidebar-label">Main Menu</div>
-      <button class="tab-btn active" data-tab="tests" onclick="openTab('tests', this)">
-        <span class="nav-icon">📝</span> Test Series
-      </button>
-      <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
-        <span class="nav-icon">📄</span> PDF Notes
-      </button>
-      <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
-        <span class="nav-icon">📋</span> Recent Forms
-      </button>
-      <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
-        <span class="nav-icon">🖼️</span> Photo Gallery
-      </button>
-      <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
-        <span class="nav-icon">📊</span> My Results
-      </button>
-    </nav>
-
-    <div class="sidebar-footer">
-      <button class="sidebar-action" onclick="forceRefresh()">↻ Refresh Portal</button>
-      <button class="sidebar-action" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
-    </div>
-  </aside>
-
-  <header class="hero">
-    <div class="nav-bar">
-      <div class="brand">
-        <button class="menu-toggle-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
-        <img src="aspire logo.png" alt="Logo" class="logo-img" />
-        <div class="brand-text">
-          <h1>ASPIRE COACHING CENTRE</h1>
-          <p>शुरु करो तैयारी होगी जीत तुम्हारी</p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <h2 id="statTests">0</h2>
+          <span>Test Series</span>
+        </div>
+        <div class="stat-pill">
+          <h2 id="statPdfs">0</h2>
+          <span>PDF Notes</span>
+        </div>
+        <div class="stat-pill">
+          <h2 id="statPhotos">0</h2>
+          <span>Gallery Photos</span>
         </div>
       </div>
+    </header>
+
+    <main class="wrapper">
+      <div class="daily-ticker">
+        <span class="live-badge"><span class="dot"></span> Daily Info</span>
+        <div class="marquee-wrap">
+          <div class="marquee-text" id="tickerText">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Successful Students -->
+      <section class="toppers-section">
+        <div class="toppers-header">
+          <div class="toppers-title">Students who <span>made it</span></div>
+          <span class="toppers-badge">🏆 Achievers</span>
+        </div>
+
+        <div class="vg-carousel-wrap">
+          <canvas id="confettiCanvas"></canvas>
+          <button class="vg-nav-btn prev" onclick="moveVgSlide(-1)" aria-label="Previous student">‹</button>
+          <div class="vg-carousel" id="topperSlider"></div>
+          <button class="vg-nav-btn next" onclick="moveVgSlide(1)" aria-label="Next student">›</button>
+        </div>
+
+        <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
+      </section>
+
+      <div class="current-section-bar">
+        <div class="current-section-title" id="sectionTitle">📝 Test Series</div>
+        <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
+      </div>
+
+      <div class="controls" id="controlsBar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, form or photo..." oninput="renderAll()" />
+        </div>
+        <div class="filter-pills" id="filterPills"></div>
+      </div>
+
+      <div id="tests" class="section active"><div class="grid" id="testsContainer"></div></div>
+      <div id="pdfs" class="section"><div class="grid" id="pdfsContainer"></div></div>
+      <div id="forms" class="section"><div class="grid" id="formsContainer"></div></div>
+      <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
+      <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
+      <div id="about" class="section"><div id="aboutContainer"></div></div>
+    </main>
+
+    <!-- Single Floating Logo Button + Round Semi-Circle Popup Menu -->
+    <div class="fab-backdrop" id="fabBackdrop" onclick="toggleFabMenu(false)"></div>
+    <div class="fab-nav-wrap" id="fabNavWrap">
+      <div class="fab-popup-menu">
+        <button class="fab-item active" data-tab="tests" onclick="selectFabTab('tests')">
+          <span class="f-ico">📝</span><span>Tests</span>
+        </button>
+        <button class="fab-item" data-tab="pdfs" onclick="selectFabTab('pdfs')">
+          <span class="f-ico">📄</span><span>PDFs</span>
+        </button>
+        <button class="fab-item" data-tab="forms" onclick="selectFabTab('forms')">
+          <span class="f-ico">📋</span><span>Forms</span>
+        </button>
+        <button class="fab-item" data-tab="gallery" onclick="selectFabTab('gallery')">
+          <span class="f-ico">🖼️</span><span>Gallery</span>
+        </button>
+        <button class="fab-item" data-tab="results" onclick="selectFabTab('results')">
+          <span class="f-ico">📊</span><span>Results</span>
+        </button>
+      </div>
+      <button class="fab-main-btn" onclick="toggleFabMenu()" aria-label="Open Navigation Menu">
+        <img src="aspire logo.png" alt="Aspire Menu" />
+      </button>
     </div>
 
-    <div class="hero-stats">
-      <div class="stat-pill">
-        <h2 id="statTests">0</h2>
-        <span>Test Series</span>
-      </div>
-      <div class="stat-pill">
-        <h2 id="statPdfs">0</h2>
-        <span>PDF Notes</span>
-      </div>
-      <div class="stat-pill">
-        <h2 id="statPhotos">0</h2>
-        <span>Gallery Photos</span>
-      </div>
+    <div class="modal" id="photoModal">
+      <img id="modalImg" src="" alt="Preview" />
     </div>
-  </header>
-
-  <main class="wrapper">
-    <div class="daily-ticker">
-      <span class="live-badge"><span class="dot"></span> Daily Info</span>
-      <div class="marquee-wrap">
-        <div class="marquee-text" id="tickerText">Loading...</div>
-      </div>
-    </div>
-
-    <!-- Successful Students (Vidyagram Style Center-Spotlight Slider + Party Popper Behind Active Card) -->
-    <section class="toppers-section">
-      <div class="toppers-header">
-        <div class="toppers-title">Students who <span>made it</span></div>
-        <span class="toppers-badge">🏆 Achievers</span>
-      </div>
-
-      <div class="vg-carousel-wrap">
-        <canvas id="confettiCanvas"></canvas>
-        <button class="vg-nav-btn prev" onclick="moveVgSlide(-1)" aria-label="Previous student">‹</button>
-        <div class="vg-carousel" id="topperSlider"></div>
-        <button class="vg-nav-btn next" onclick="moveVgSlide(1)" aria-label="Next student">›</button>
-      </div>
-
-      <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
-    </section>
-
-    <div class="current-section-bar">
-      <div class="current-section-title" id="sectionTitle">📝 Test Series</div>
-      <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
-    </div>
-
-    <div class="controls">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="🔍 Search test, subject, PDF, form or photo..." oninput="renderAll()" />
-      </div>
-      <div class="filter-pills" id="filterPills"></div>
-    </div>
-
-    <div id="tests" class="section active"><div class="grid" id="testsContainer"></div></div>
-    <div id="pdfs" class="section"><div class="grid" id="pdfsContainer"></div></div>
-    <div id="forms" class="section"><div class="grid" id="formsContainer"></div></div>
-    <div id="gallery" class="section"><div class="grid" id="galleryContainer"></div></div>
-    <div id="results" class="section"><div class="grid" id="resultsContainer"></div></div>
-  </main>
-
-  <!-- Floating Bottom Navigation Bar -->
-  <nav class="bottom-nav">
-    <button class="bnav-btn active" data-tab="tests" onclick="openTab('tests')">
-      <span class="ico">📝</span><span>Tests</span>
-    </button>
-    <button class="bnav-btn" data-tab="pdfs" onclick="openTab('pdfs')">
-      <span class="ico">📄</span><span>PDFs</span>
-    </button>
-    <button class="bnav-btn" data-tab="forms" onclick="openTab('forms')">
-      <span class="ico">📋</span><span>Forms</span>
-    </button>
-    <button class="bnav-btn" data-tab="gallery" onclick="openTab('gallery')">
-      <span class="ico">🖼️</span><span>Gallery</span>
-    </button>
-    <button class="bnav-btn" data-tab="results" onclick="openTab('results')">
-      <span class="ico">📊</span><span>Results</span>
-    </button>
-  </nav>
-
-  <div class="modal" id="photoModal">
-    <img id="modalImg" src="" alt="Preview" />
   </div>
 
   <script>
     // ====================================================
-    // 👇 APNA DATA YAHAN UPDATE KAREIN (TICKER, TOPPERS, TESTS, PDF, FORMS, PHOTO)
+    // 🔐 AUTH (LOGIN, SIGNUP, FORGOT PASSWORD & LOGOUT) LOGIC
+    // ====================================================
+    function switchAuthMode(mode) {
+      const isLogin = mode === 'login';
+      const isSignup = mode === 'signup';
+      const isForgot = mode === 'forgot';
+
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabSignup').classList.toggle('active', isSignup);
+
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', !isSignup);
+      document.getElementById('forgotForm').classList.toggle('hidden', !isForgot);
+
+      showAuthMsg('', '');
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function showAuthMsg(text, type) {
+      const el = document.getElementById('authMsg');
+      el.textContent = text;
+      el.className = 'auth-msg ' + (type || '');
+    }
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem('aspire_users') || '{}'); }
+      catch (e) { return {}; }
+    }
+
+    function showPortal(user) {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('logoutScreen').classList.add('hidden');
+      document.getElementById('portalScreen').classList.remove('hidden');
+      document.getElementById('sidebarUserName').textContent = user.name || 'Student';
+      document.getElementById('sidebarUserMobile').textContent = user.mobile ? '📱 ' + user.mobile : '';
+      initPortalOnce();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const mobile = document.getElementById('signupMobile').value.replace(/\D/g, '');
+      const password = document.getElementById('signupPassword').value.trim();
+
+      if (mobile.length !== 10) return showAuthMsg('Sahi 10 digit mobile number daalein.', 'error');
+      if (password.length < 4) return showAuthMsg('Password kam se kam 4 characters ka rakhein.', 'error');
+
+      const users = getUsers();
+      if (users[mobile]) return showAuthMsg('Is mobile number se account pehle se bana hai. Login karein.', 'error');
+
+      users[mobile] = {
+        name: name,
+        mobile: mobile,
+        password: password,
+        createdAt: new Date().toLocaleDateString('en-IN')
+      };
+
+      localStorage.setItem('aspire_users', JSON.stringify(users));
+      localStorage.setItem('aspire_logged_user', JSON.stringify(users[mobile]));
+      showAuthMsg('Account ban gaya! Portal khul raha hai...', 'success');
+
+      setTimeout(() => { showPortal(users[mobile]); }, 500);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const mobile = document.getElementById('loginMobile').value.replace(/\D/g, '');
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (mobile.length !== 10) return showAuthMsg('Sahi 10 digit mobile number daalein.', 'error');
+
+      const users = getUsers();
+      const user = users[mobile];
+      if (!user) return showAuthMsg('Is mobile number se koi account nahi mila. Pehle Sign Up karein.', 'error');
+      if (user.password !== password) return showAuthMsg('Galat password hai. Eye icon se check karke dobara try karein.', 'error');
+
+      localStorage.setItem('aspire_logged_user', JSON.stringify(user));
+      showAuthMsg('Welcome back, ' + user.name + '!', 'success');
+
+      setTimeout(() => { showPortal(user); }, 400);
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const mobile = document.getElementById('forgotMobile').value.replace(/\D/g, '');
+      const name = document.getElementById('forgotName').value.trim().toLowerCase();
+      const newPassword = document.getElementById('forgotNewPassword').value.trim();
+
+      if (mobile.length !== 10) return showAuthMsg('Sahi 10 digit mobile number daalein.', 'error');
+      if (newPassword.length < 4) return showAuthMsg('Naya password kam se kam 4 characters ka rakhein.', 'error');
+
+      const users = getUsers();
+      const user = users[mobile];
+
+      if (!user) {
+        return showAuthMsg('Is mobile number se koi account nahi mila.', 'error');
+      }
+
+      if ((user.name || '').trim().toLowerCase() !== name) {
+        return showAuthMsg('Naam match nahi hua! Sahi registered naam daalein.', 'error');
+      }
+
+      user.password = newPassword;
+      users[mobile] = user;
+      localStorage.setItem('aspire_users', JSON.stringify(users));
+
+      showAuthMsg('Password reset ho gaya! Ab naye password se login karein.', 'success');
+      document.getElementById('forgotForm').reset();
+
+      setTimeout(() => {
+        switchAuthMode('login');
+        document.getElementById('loginMobile').value = mobile;
+      }, 1200);
+    }
+
+    function logoutUser() {
+      if (confirm('Kya aap logout karna chahte hain?')) {
+        const logged = JSON.parse(localStorage.getItem('aspire_logged_user') || 'null');
+        document.getElementById('logoutUserName').textContent = (logged && logged.name) ? logged.name : 'Student';
+
+        localStorage.removeItem('aspire_logged_user');
+        toggleFabMenu(false);
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('open');
+        document.getElementById('portalScreen').classList.add('hidden');
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('logoutScreen').classList.remove('hidden');
+      }
+    }
+
+    function goToLoginFromLogout() {
+      document.getElementById('logoutScreen').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('loginForm').reset();
+      document.getElementById('signupForm').reset();
+      showAuthMsg('', '');
+      switchAuthMode('login');
+    }
+
+    // ====================================================
+    // 👇 APNA DATA YAHAN UPDATE KAREIN
     // ====================================================
     const DATA = {
       tickerMessage: "📢 इस बार का मासिक महा क्विज 26/12/2026 को भुरकुंडा एस्पायर कोचिंग में 8 बजे से आयोजित होगा.",
 
-      // 🏆 10 Successful Students (Example / Demo online photos ke saath)
+      about: {
+        name: "Aspire Coaching Centre",
+        tagline: "शुरु करो तैयारी होगी जीत तुम्हारी",
+        bgImage: "hero.jpeg",
+        description: "Aspire Coaching Centre, Bhurkunda mein Railway (ALP, Technician, Group D), SSC (CGL, GD, MTS), JSSC aur Police exams ki focused preparation karayi jaati hai. Yahan students ko daily mock tests, quality PDF notes aur result analysis milta hai.",
+        address: "Bhurkunda, Ramgarh, Jharkhand",
+        timing: "Morning & Evening Batches",
+        contact: "Apna Number Yahan Likhein"
+      },
+
       toppers: [
-        {
-          exam: "RAILWAY ALP",
-          name: "RAHUL VATSA",
-          img: "rahul alp.jpg"
-        },
-        {
-          exam: "SSC CGL 2024",
-          name: "Priya Kumari",
-          img: "https://picsum.photos/seed/aspire2/500/600"
-        },
-        {
-          exam: "RRB GROUP D",
-          name: "Amit Kumar",
-          img: "https://picsum.photos/seed/aspire3/500/600"
-        },
-        {
-          exam: "QUIZ WINNER",
-          name: "Anjali Singh",
-          img: "https://picsum.photos/seed/aspire4/500/600"
-        },
-        {
-          exam: "SSC GD",
-          name: "Vikash Mahato",
-          img: "https://picsum.photos/seed/aspire5/500/600"
-        },
-        {
-          exam: "JSSC QUALIFIED",
-          name: "Neha Verma",
-          img: "https://picsum.photos/seed/aspire6/500/600"
-        },
-        {
-          exam: "RRB TECHNICIAN",
-          name: "Saurabh Yadav",
-          img: "https://picsum.photos/seed/aspire7/500/600"
-        },
-        {
-          exam: "BIHAR POLICE",
-          name: "Pooja Sharma",
-          img: "https://picsum.photos/seed/aspire8/500/600"
-        },
-        {
-          exam: "SCIENCE TOPPER",
-          name: "Deepak Kumar",
-          img: "https://picsum.photos/seed/aspire9/500/600"
-        },
-        {
-          exam: "SSC MTS",
-          name: "Rani Kumari",
-          img: "https://picsum.photos/seed/aspire10/500/600"
-        }
+        { exam: "RAILWAY ALP", name: "RAHUL VATSA", img: "rahul alp.jpg" },
+        { exam: "SSC CGL 2024", name: "Priya Kumari", img: "https://picsum.photos/seed/aspire2/500/600" },
+        { exam: "RRB GROUP D", name: "Amit Kumar", img: "https://picsum.photos/seed/aspire3/500/600" },
+        { exam: "QUIZ WINNER", name: "Anjali Singh", img: "https://picsum.photos/seed/aspire4/500/600" },
+        { exam: "SSC GD", name: "Vikash Mahato", img: "https://picsum.photos/seed/aspire5/500/600" },
+        { exam: "JSSC QUALIFIED", name: "Neha Verma", img: "https://picsum.photos/seed/aspire6/500/600" },
+        { exam: "RRB TECHNICIAN", name: "Saurabh Yadav", img: "https://picsum.photos/seed/aspire7/500/600" },
+        { exam: "BIHAR POLICE", name: "Pooja Sharma", img: "https://picsum.photos/seed/aspire8/500/600" },
+        { exam: "SCIENCE TOPPER", name: "Deepak Kumar", img: "https://picsum.photos/seed/aspire9/500/600" },
+        { exam: "SSC MTS", name: "Rani Kumari", img: "https://picsum.photos/seed/aspire10/500/600" }
       ],
 
-      // 📝 Tests (isNew: true wale test sabse upar aur NEW badge ke saath dikhenge)
       tests: [
-        {
-          subject: "Science",
-          title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 1)",
-          desc: "45 Questions • 40 Mins • 1/3 Negative Marking",
-          link: "BSED S1.HTML",
-          isNew: true
-        },
-        {
-          subject: "Science",
-          title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 2)",
-          desc: "45 Questions • 40 Mins • 1/3 Negative Marking",
-          link: "BSED S2.HTML",
-          isNew: true
-        },
-        {
-          subject: "Reasoning",
-          title: "Daily Reasoning Test (20 Dec 2026)",
-          desc: "25 Questions • 20 Mins • 1/3 Negative Marking",
-          link: "REASONING1.html",
-          isNew: true
-        },
-        {
-          subject: "Maths",
-          title: "Ratio & Proportion Part 1",
-          desc: "49 Questions • 40 Mins • Speed Booster",
-          link: "ratio & propotion part 1.html",
-          isNew: true
-        },
-        {
-          subject: "GK",
-          title: "Modern Indian History Quiz",
-          desc: "35 Questions • 30 Mins • Aspire Special Series",
-          link: "history-test-1.html",
-          isNew: true
-        }
+        { subject: "Science", title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 1)", desc: "45 Questions • 40 Mins • 1/3 Negative Marking", link: "BSED S1.HTML", isNew: true },
+        { subject: "Science", title: "ALP CBT-2 Basic Science & Engineering Mock Test (Set 2)", desc: "45 Questions • 40 Mins • 1/3 Negative Marking", link: "BSED S2.HTML", isNew: true },
+        { subject: "Reasoning", title: "Daily Reasoning Test (20 Dec 2026)", desc: "25 Questions • 20 Mins • 1/3 Negative Marking", link: "REASONING1.html", isNew: true },
+        { subject: "Maths", title: "Ratio & Proportion Part 1", desc: "49 Questions • 40 Mins • Speed Booster", link: "ratio & propotion part 1.html", isNew: true },
+        { subject: "GK", title: "Modern Indian History Quiz", desc: "35 Questions • 30 Mins • Aspire Special Series", link: "history-test-1.html", isNew: true }
       ],
 
-      // 📄 PDFs (isNew: true wale PDF sabse upar aur NEW badge ke saath dikhenge)
       pdfs: [
-        {
-          subject: "Maths",
-          title: "BODMAS & Simplification Formula Sheet",
-          desc: "Important short tricks and solved examples (PDF).",
-          link: "pdfs/maths-bodmas.pdf",
-          isNew: true
-        },
-        {
-          subject: "Science",
-          title: "Biology Top 100 One-Liner Notes",
-          desc: "Fast revision notes for competitive exams.",
-          link: "pdfs/biology-notes.pdf",
-          isNew: true
-        },
-        {
-          subject: "Reasoning",
-          title: "Calendar & Blood Relation Tricks",
-          desc: "Step-by-step practice sheet PDF.",
-          link: "pdfs/reasoning-tricks.pdf",
-          isNew: true
-        }
+        { subject: "Maths", title: "BODMAS & Simplification Formula Sheet", desc: "Important short tricks and solved examples (PDF).", link: "pdfs/maths-bodmas.pdf", isNew: true },
+        { subject: "Science", title: "Biology Top 100 One-Liner Notes", desc: "Fast revision notes for competitive exams.", link: "pdfs/biology-notes.pdf", isNew: true },
+        { subject: "Reasoning", title: "Calendar & Blood Relation Tricks", desc: "Step-by-step practice sheet PDF.", link: "pdfs/reasoning-tricks.pdf", isNew: true }
       ],
 
-      // 📋 Recent Forms (Naye vacancy / exam forms yahan add karein)
       forms: [
-        {
-          category: "Railway",
-          title: "RRB ALP & Technician Online Form",
-          desc: "Official notification aur apply link check karein.",
-          lastDate: "Update Soon",
-          link: "https://www.indianrailways.gov.in/",
-          isNew: true
-        },
-        {
-          category: "SSC",
-          title: "SSC GD Constable / CGL Recruitment",
-          desc: "Staff Selection Commission official portal.",
-          lastDate: "Update Soon",
-          link: "https://ssc.gov.in/",
-          isNew: true
-        },
-        {
-          category: "JSSC",
-          title: "Jharkhand SSC Latest Vacancy Form",
-          desc: "JSSC ke naye exams aur notice yahan dekhein.",
-          lastDate: "Update Soon",
-          link: "https://jssc.nic.in/",
-          isNew: false
-        }
+        { category: "Railway", title: "RRB ALP & Technician Online Form", desc: "Official notification aur apply link check karein.", lastDate: "Update Soon", link: "https://www.indianrailways.gov.in/", isNew: true },
+        { category: "SSC", title: "SSC GD Constable / CGL Recruitment", desc: "Staff Selection Commission official portal.", lastDate: "Update Soon", link: "https://ssc.gov.in/", isNew: true },
+        { category: "JSSC", title: "Jharkhand SSC Latest Vacancy Form", desc: "JSSC ke naye exams aur notice yahan dekhein.", lastDate: "Update Soon", link: "https://jssc.nic.in/", isNew: false }
       ],
 
-      // 🖼️ Photo Gallery with Categories (Railway, SSC, Police, Coaching, etc.)
       gallery: [
-        {
-          category: "Coaching",
-          title: "Aspire Coaching Centre",
-          img: "aspire logo.png"
-        },
-        {
-          category: "Coaching",
-          title: "Aspire Coaching Centre",
-          img: "hero.jpeg"
-        },
-        {
-          category: "Railway",
-          title: "ASSISTENT LOCO PILOT",
-          img: "rahul alp.jpg"
-        },
-        {
-          category: "SSC",
-          title: "SSC CGL Selected Student",
-          img: "https://picsum.photos/seed/aspire2/500/600"
-        },
-        {
-          category: "Police",
-          title: "Bihar Police Qualified",
-          img: "https://picsum.photos/seed/aspire8/500/600"
-        }
+        { category: "Coaching", title: "Aspire Coaching Centre", img: "aspire logo.png" },
+        { category: "Coaching", title: "Aspire Coaching Centre", img: "hero.jpeg" },
+        { category: "Railway", title: "ASSISTENT LOCO PILOT", img: "rahul alp.jpg" },
+        { category: "SSC", title: "SSC CGL Selected Student", img: "https://picsum.photos/seed/aspire2/500/600" },
+        { category: "Police", title: "Bihar Police Qualified", img: "https://picsum.photos/seed/aspire8/500/600" }
       ]
     };
 
@@ -1471,7 +1738,8 @@
       pdfs: "📄 PDF Notes",
       forms: "📋 Recent Forms",
       gallery: "🖼️ Photo Gallery",
-      results: "📊 My Results"
+      results: "📊 My Results",
+      about: "ℹ️ About Us"
     };
 
     function getSubjectMeta(subject, isPdf = false) {
@@ -1485,8 +1753,32 @@
 
     let activeTab = 'tests';
     let selectedSubject = 'All';
+    let portalInitialized = false;
 
-    // ===== REALISTIC PARTY POPPER / CONFETTI BURST =====
+    function initPortalOnce() {
+      if (portalInitialized) return;
+      portalInitialized = true;
+      initTopperSlider();
+      renderFilters();
+      renderAll();
+    }
+
+    // ===== FLOATING LOGO FAB ROUND POPUP MENU =====
+    function toggleFabMenu(forceState) {
+      const wrap = document.getElementById('fabNavWrap');
+      const backdrop = document.getElementById('fabBackdrop');
+      if (!wrap || !backdrop) return;
+      const isOpen = typeof forceState === 'boolean' ? forceState : !wrap.classList.contains('open');
+      wrap.classList.toggle('open', isOpen);
+      backdrop.classList.toggle('open', isOpen);
+    }
+
+    function selectFabTab(tabId) {
+      toggleFabMenu(false);
+      openTab(tabId);
+    }
+
+    // ===== PARTY POPPER / CONFETTI BURST =====
     let confettiParticles = [];
     let confettiAnimId = null;
 
@@ -1494,6 +1786,7 @@
       const canvas = document.getElementById('confettiCanvas');
       if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect();
+      if (!rect.width) return;
       canvas.width = rect.width;
       canvas.height = rect.height;
 
@@ -1560,7 +1853,7 @@
       }
     }
 
-    // ===== VIDYAGRAM STYLE AUTO SLIDER =====
+    // ===== TOPPERS AUTO SLIDER =====
     let currentSlide = 0;
     let slideTimer = null;
     let shuffledToppers = [];
@@ -1623,7 +1916,6 @@
         else if (diff === total - 2) card.classList.add('prev-far');
         else card.classList.add('hidden');
       });
-
       burstPartyPopper();
     }
 
@@ -1637,19 +1929,14 @@
     }
 
     function stopAutoSlide() {
-      if (slideTimer) {
-        clearInterval(slideTimer);
-        slideTimer = null;
-      }
+      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
     }
 
-    function restartAutoSlide() {
-      stopAutoSlide();
-      startAutoSlide();
-    }
+    function restartAutoSlide() { stopAutoSlide(); startAutoSlide(); }
 
     // ===== SIDEBAR & NAVIGATION =====
     function openSidebar() {
+      toggleFabMenu(false);
       document.getElementById('sidebar').classList.add('open');
       document.getElementById('sidebarOverlay').classList.add('open');
       history.pushState({ type: 'sidebar' }, '', '#menu');
@@ -1680,9 +1967,7 @@
       applyTheme(isDark);
     }
 
-    if (localStorage.getItem('aspire_dark_mode') === '1') {
-      applyTheme(true);
-    }
+    if (localStorage.getItem('aspire_dark_mode') === '1') applyTheme(true);
 
     function clearResults() {
       if (confirm('Kya aap saare saved test results delete karna chahte hain?')) {
@@ -1695,12 +1980,13 @@
       activeTab = tabId;
       selectedSubject = 'All';
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn, .fab-item').forEach(b => b.classList.remove('active'));
 
       document.getElementById(tabId).classList.add('active');
       document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
+      document.getElementById('controlsBar').style.display = tabId === 'about' ? 'none' : 'flex';
 
       const secBtn = document.getElementById('sectionActionBtn');
       if (tabId === 'results') {
@@ -1713,10 +1999,9 @@
 
       document.getElementById('sidebar').classList.remove('open');
       document.getElementById('sidebarOverlay').classList.remove('open');
+      toggleFabMenu(false);
 
-      if (!fromBack) {
-        history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
-      }
+      if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
 
       renderFilters();
       renderAll();
@@ -1737,55 +2022,36 @@
     document.getElementById('photoModal').addEventListener('click', function () {
       if (this.style.display === 'flex') {
         this.style.display = 'none';
-        if (history.state && history.state.type === 'modal') {
-          history.back();
-        }
+        if (history.state && history.state.type === 'modal') history.back();
       }
     });
 
     window.addEventListener('popstate', function () {
       const modal = document.getElementById('photoModal');
-      if (modal.style.display === 'flex') {
-        modal.style.display = 'none';
-        return;
-      }
+      if (modal.style.display === 'flex') { modal.style.display = 'none'; return; }
       const sidebar = document.getElementById('sidebar');
-      if (sidebar.classList.contains('open')) {
-        closeSidebar(true);
-        return;
-      }
-      if (activeTab !== 'tests') {
-        openTab('tests', null, true);
-      }
+      if (sidebar.classList.contains('open')) { closeSidebar(true); return; }
+      if (activeTab !== 'tests') openTab('tests', null, true);
     });
 
     history.replaceState({ type: 'tab', tabId: 'tests' }, '', '#tests');
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
-      if (activeTab === 'results') {
-        box.innerHTML = '';
-        return;
-      }
+      if (activeTab === 'results' || activeTab === 'about') { box.innerHTML = ''; return; }
       if (activeTab === 'gallery') {
         const categories = ['All', ...new Set(DATA.gallery.map(g => g.category || 'General'))];
-        box.innerHTML = categories.map(c =>
-          `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`
-        ).join('');
+        box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
         return;
       }
       if (activeTab === 'forms') {
         const categories = ['All', ...new Set((DATA.forms || []).map(f => f.category || 'General'))];
-        box.innerHTML = categories.map(c =>
-          `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`
-        ).join('');
+        box.innerHTML = categories.map(c => `<button class="pill ${selectedSubject === c ? 'active' : ''}" onclick="setSubject('${c}')">${c}</button>`).join('');
         return;
       }
       const list = activeTab === 'tests' ? DATA.tests : DATA.pdfs;
       const subjects = ['All', ...new Set(list.map(i => i.subject))];
-      box.innerHTML = subjects.map(s =>
-        `<button class="pill ${selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</button>`
-      ).join('');
+      box.innerHTML = subjects.map(s => `<button class="pill ${selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</button>`).join('');
     }
 
     function renderAll() {
@@ -1794,20 +2060,32 @@
       document.getElementById('statTests').textContent = DATA.tests.length;
       document.getElementById('statPdfs').textContent = DATA.pdfs.length;
       document.getElementById('statPhotos').textContent = DATA.gallery.length;
-
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
 
-      // Track first test index per subject
+      const ab = DATA.about;
+      document.getElementById('aboutContainer').innerHTML = `
+        <div class="about-hero-card" style="background-image: url('${ab.bgImage}');">
+          <div class="about-content">
+            <img src="aspire logo.png" alt="Logo" class="about-logo" />
+            <h2>${ab.name}</h2>
+            <div class="about-tagline">${ab.tagline}</div>
+            <p class="about-desc">${ab.description}</p>
+            <div class="about-info-grid">
+              <div class="about-info-box"><strong>📍 Address</strong>${ab.address}</div>
+              <div class="about-info-box"><strong>⏰ Timing</strong>${ab.timing}</div>
+              <div class="about-info-box"><strong>📞 Contact</strong>${ab.contact}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
       const firstTestBySubject = {};
       DATA.tests.forEach((t, idx) => {
         if (firstTestBySubject[t.subject] === undefined) firstTestBySubject[t.subject] = idx;
       });
 
       const tests = DATA.tests
-        .filter(t =>
-          (selectedSubject === 'All' || t.subject === selectedSubject) &&
-          (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q))
-        )
+        .filter(t => (selectedSubject === 'All' || t.subject === selectedSubject) && (t.title.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q)))
         .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
 
       document.getElementById('testsContainer').innerHTML = tests.map(t => {
@@ -1823,26 +2101,19 @@
             <div class="media-icon">${meta.icon}</div>
           </div>
           <div class="media-body">
-            <div>
-              <h3>${t.title}</h3>
-              <p>${t.desc}</p>
-            </div>
+            <div><h3>${t.title}</h3><p>${t.desc}</p></div>
             <a href="${t.link}?t=${Date.now()}" class="action-btn">Start Test →</a>
           </div>
         </div>`;
       }).join('') || '<p style="color:var(--muted);">Koi test nahi mila.</p>';
 
-      // Track first PDF index per subject
       const firstPdfBySubject = {};
       DATA.pdfs.forEach((p, idx) => {
         if (firstPdfBySubject[p.subject] === undefined) firstPdfBySubject[p.subject] = idx;
       });
 
       const pdfs = DATA.pdfs
-        .filter(p =>
-          (selectedSubject === 'All' || p.subject === selectedSubject) &&
-          (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q))
-        )
+        .filter(p => (selectedSubject === 'All' || p.subject === selectedSubject) && (p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q)))
         .sort((a, b) => (b.isNew === true ? 1 : 0) - (a.isNew === true ? 1 : 0));
 
       document.getElementById('pdfsContainer').innerHTML = pdfs.map(p => {
@@ -1858,10 +2129,7 @@
             <div class="media-icon">${meta.icon}</div>
           </div>
           <div class="media-body">
-            <div>
-              <h3>${p.title}</h3>
-              <p>${p.desc}</p>
-            </div>
+            <div><h3>${p.title}</h3><p>${p.desc}</p></div>
             <a href="${p.link}?t=${Date.now()}" target="_blank" class="action-btn">Open PDF ↗</a>
           </div>
         </div>`;
@@ -1924,9 +2192,15 @@
       `).join('') || '<p style="color:var(--muted);">Koi photo nahi mila.</p>';
     }
 
-    initTopperSlider();
-    renderFilters();
-    renderAll();
+    // ===== INITIAL LOAD: PEHLE LOGIN CHECK =====
+    try {
+      const savedUser = JSON.parse(localStorage.getItem('aspire_logged_user') || 'null');
+      if (savedUser) {
+        showPortal(savedUser);
+      }
+    } catch (e) {
+      localStorage.removeItem('aspire_logged_user');
+    }
   </script>
 </body>
 </html>
