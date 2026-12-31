@@ -1605,6 +1605,8 @@
       document.getElementById('sidebarUserName').textContent = user.name || 'Student';
       document.getElementById('sidebarUserMobile').textContent = user.mobile ? '📱 ' + user.mobile : '';
       initPortalOnce();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
     }
 
     function handleSignup(e) {
@@ -2098,7 +2100,7 @@
       toggleFabMenu(false);
       document.getElementById('sidebar').classList.add('open');
       document.getElementById('sidebarOverlay').classList.add('open');
-      history.pushState({ type: 'sidebar' }, '', '#menu');
+      history.pushState({ type: 'sidebar' }, '', window.location.pathname + window.location.search);
     }
 
     function closeSidebar(fromBack = false) {
@@ -2156,7 +2158,7 @@
       document.getElementById('sidebarOverlay').classList.remove('open');
       toggleFabMenu(false);
 
-      if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', '#' + tabId);
+      if (!fromBack) history.pushState({ type: 'tab', tabId: tabId }, '', window.location.pathname + window.location.search);
 
       renderFilters();
       renderAll();
@@ -2171,7 +2173,7 @@
     function viewPhoto(src) {
       document.getElementById('modalImg').src = src;
       document.getElementById('photoModal').style.display = 'flex';
-      history.pushState({ type: 'modal' }, '', '#photo');
+      history.pushState({ type: 'modal' }, '', window.location.pathname + window.location.search);
     }
 
     document.getElementById('photoModal').addEventListener('click', function () {
@@ -2189,7 +2191,7 @@
       if (activeTab !== 'tests') openTab('tests', null, true);
     });
 
-    history.replaceState({ type: 'tab', tabId: 'tests' }, '', '#tests');
+    history.replaceState({ type: 'tab', tabId: 'tests' }, '', window.location.pathname + window.location.search);
 
     function renderFilters() {
       const box = document.getElementById('filterPills');
