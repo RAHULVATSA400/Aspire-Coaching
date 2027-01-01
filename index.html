@@ -27,6 +27,13 @@
       --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
       --shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14);
       --shadow-glow: 0 10px 24px -8px rgba(14, 165, 233, 0.45);
+      /* Soft UI Sidebar Colors */
+      --sb-bg: #f1f2f4;
+      --sb-text: #111827;
+      --sb-muted: #6b7280;
+      --sb-border: #e5e7eb;
+      --sb-pill-dark: #0b0b0c;
+      --sb-pill-light: #ffffff;
     }
 
     body.dark {
@@ -43,6 +50,13 @@
       --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
       --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
       --shadow-glow: 0 10px 24px -8px rgba(14, 165, 233, 0.4);
+      /* Soft UI Sidebar Dark Colors */
+      --sb-bg: #111318;
+      --sb-text: #f3f4f6;
+      --sb-muted: #9ca3af;
+      --sb-border: #262a33;
+      --sb-pill-dark: #ffffff;
+      --sb-pill-light: #1e222b;
     }
 
     * {
@@ -240,11 +254,11 @@
     /* ===== PORTAL WRAPPER ===== */
     #portalScreen { padding-bottom: 105px; }
 
-    /* ===== SIDEBAR ===== */
+    /* ===== MINIMALIST SOFT UI COLLAPSIBLE SIDEBAR ===== */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.6);
+      background: rgba(2, 6, 23, 0.45);
       backdrop-filter: blur(4px);
       z-index: 998;
       opacity: 0;
@@ -255,53 +269,59 @@
 
     .sidebar {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 280px;
-      max-width: 84vw;
-      height: 100vh;
-      background: var(--surface-solid);
-      border-right: 1px solid var(--border);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      top: 10px;
+      left: 10px;
+      bottom: 10px;
+      width: 286px;
+      max-width: 85vw;
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      border: 1px solid var(--sb-border);
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22);
       z-index: 999;
-      transform: translateX(-100%);
-      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+      transform: translateX(-115%);
+      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      padding: 18px 14px 14px;
     }
     .sidebar.open { transform: translateX(0); }
 
-    .sidebar-banner {
-      background: var(--primary-grad);
-      color: #fff;
-      padding: 22px 16px 20px;
+    .sb-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 2px 6px 14px;
+    }
+    .sb-header-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .sidebar-brand { display: flex; align-items: center; gap: 12px; }
-    .sidebar-brand img {
-      width: 46px;
-      height: 46px;
+    .sb-header-left img {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--sb-text);
       background: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
-    .sidebar-brand h2 { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.2px; }
-    .sidebar-brand span { font-size: 0.72rem; opacity: 0.88; }
-
+    .sb-header-left h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--sb-text);
+    }
     .close-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 1rem;
+      background: var(--sb-pill-light);
+      border: 1px solid var(--sb-border);
+      color: var(--sb-text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 0.9rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -309,87 +329,184 @@
       flex-shrink: 0;
     }
 
-    .sidebar-user {
-      padding: 12px 16px;
-      background: rgba(14, 165, 233, 0.08);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+    .sb-user-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sb-pill-light);
+      border: 1px solid var(--sb-border);
+      border-radius: 16px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
     }
-    .sidebar-user strong { display: block; font-size: 0.9rem; color: var(--text); }
-    .sidebar-user span { color: var(--muted); font-size: 0.75rem; }
+    .sb-user-pill strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--sb-text);
+    }
+    .sb-user-pill span {
+      font-size: 0.72rem;
+      color: var(--sb-muted);
+    }
 
     .sidebar-menu {
-      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex: 1;
       overflow-y: auto;
+      padding-right: 2px;
     }
+    .sidebar-menu::-webkit-scrollbar { width: 0; }
 
-    .sidebar-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--muted);
-      padding: 4px 12px 2px;
-    }
-
-    .tab-btn {
+    .sb-item,
+    .sb-parent-btn {
       width: 100%;
       border: none;
       background: transparent;
-      color: var(--text);
+      color: var(--sb-text);
       padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.91rem;
-      font-weight: 700;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
       text-align: left;
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
       transition: all 0.2s ease;
     }
-    .tab-btn .nav-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(14, 165, 233, 0.1);
+    .sb-item:hover,
+    .sb-parent-btn:hover {
+      background: rgba(125, 125, 125, 0.1);
+    }
+    .sb-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .sb-ico {
+      font-size: 1.05rem;
+      width: 22px;
+      text-align: center;
+      line-height: 1;
+    }
+    .sb-badge {
+      background: var(--sb-pill-dark);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark .sb-badge { color: #0b0b0c; }
+    .sb-sign {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--sb-muted);
+      line-height: 1;
+    }
+
+    /* Active Black Pill (Parent or Top-level) */
+    .sb-item.active,
+    .sb-parent-btn.active {
+      background: var(--sb-pill-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+    body.dark .sb-item.active,
+    body.dark .sb-parent-btn.active {
+      color: #0b0b0c;
+    }
+    .sb-item.active .sb-sign,
+    .sb-parent-btn.active .sb-sign {
+      color: inherit;
+      opacity: 0.85;
+    }
+    .sb-item.active .sb-badge {
+      background: #ffffff;
+      color: #0b0b0c;
+    }
+    body.dark .sb-item.active .sb-badge {
+      background: #0b0b0c;
+      color: #ffffff;
+    }
+
+    /* Nested Tree-View Accordion */
+    .sb-tree {
+      margin: 4px 0 8px 24px;
+      padding-left: 14px;
+      border-left: 1.5px solid #cbd5e1;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+    body.dark .sb-tree { border-left-color: #374151; }
+    .sb-tree.open { display: flex; }
+
+    .sb-sub-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--sb-text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .sb-sub-item:hover {
+      background: rgba(125, 125, 125, 0.08);
+    }
+    /* Active White Pill (Sub-item like image) */
+    .sb-sub-item.active {
+      background: var(--sb-pill-light);
+      color: var(--sb-text);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .sb-divider {
+      height: 1px;
+      background: var(--sb-border);
+      margin: 8px 6px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--sb-border);
+      padding-top: 10px;
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sb-foot-btn {
+      border: 1px solid var(--sb-border);
+      background: var(--sb-pill-light);
+      color: var(--sb-text);
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      gap: 5px;
     }
-    .tab-btn:hover { background: rgba(14, 165, 233, 0.08); }
-    .tab-btn.active { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-glow); }
-    .tab-btn.active .nav-icon { background: rgba(255, 255, 255, 0.2); }
-
-    .sidebar-footer {
-      border-top: 1px solid var(--border);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .sidebar-action {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .sidebar-action.logout {
+    .sb-foot-btn.logout {
+      grid-column: 1 / -1;
       color: #dc2626;
       border-color: rgba(220, 38, 38, 0.25);
       background: rgba(220, 38, 38, 0.06);
@@ -661,6 +778,7 @@
       justify-content: space-between;
       margin-bottom: 12px;
       padding: 0 2px;
+      scroll-margin-top: 16px;
     }
     .current-section-title { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.2px; }
 
@@ -1416,58 +1534,74 @@
   <div id="portalScreen" class="hidden">
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 
+    <!-- MINIMALIST SOFT UI COLLAPSIBLE SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-banner">
-        <div class="sidebar-brand">
-          <img src="aspire logo.png" alt="Logo" />
-          <div>
-            <h2>ASPIRE PORTAL</h2>
-            <span>Official Learning App</span>
-          </div>
+      <div class="sb-header">
+        <div class="sb-header-left">
+          <img src="aspire logo.png" alt="Aspire Logo" />
+          <h2>Menu</h2>
         </div>
         <button class="close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
       </div>
 
-      <div class="sidebar-user">
-        <strong id="sidebarUserName">Student</strong>
-        <span id="sidebarUserMobile"></span>
+      <div class="sb-user-pill">
+        <div>
+          <strong id="sidebarUserName">Student</strong>
+          <span id="sidebarUserMobile"></span>
+        </div>
+        <span style="font-size:1.1rem;">✦</span>
       </div>
 
       <nav class="sidebar-menu">
-        <div class="sidebar-label">Main Menu</div>
-        <button class="tab-btn active" data-tab="tests" onclick="openTab('tests', this)">
-          <span class="nav-icon">📝</span> Test Series
+        <!-- Collapsible Parent: Study Material -->
+        <button type="button" class="sb-parent-btn active" id="sbStudyParent" onclick="toggleSbTree('sbStudyTree', 'sbStudySign', this)">
+          <span class="sb-left"><span class="sb-ico">📚</span> Study Material</span>
+          <span class="sb-sign" id="sbStudySign">−</span>
         </button>
-        <button class="tab-btn" data-tab="pdfs" onclick="openTab('pdfs', this)">
-          <span class="nav-icon">📄</span> PDF Notes
+        <div class="sb-tree open" id="sbStudyTree">
+          <button class="sb-sub-item active" data-tab="tests" onclick="openTab('tests', this)">
+            <span class="sb-ico">📝</span> Test Series
+          </button>
+          <button class="sb-sub-item" data-tab="pdfs" onclick="openTab('pdfs', this)">
+            <span class="sb-ico">📄</span> PDF Notes
+          </button>
+          <button class="sb-sub-item" data-tab="live" onclick="openTab('live', this)">
+            <span class="sb-ico">📺</span> Live Classes
+          </button>
+          <button class="sb-sub-item" data-tab="recorded" onclick="openTab('recorded', this)">
+            <span class="sb-ico">🎬</span> Recorded Classes
+          </button>
+        </div>
+
+        <button class="sb-item" data-tab="forms" onclick="openTab('forms', this)">
+          <span class="sb-left"><span class="sb-ico">📋</span> Recent Forms</span>
+          <span class="sb-badge" id="sbFormCount">3</span>
         </button>
-        <button class="tab-btn" data-tab="live" onclick="openTab('live', this)">
-          <span class="nav-icon">📺</span> Live Classes
+
+        <button class="sb-item" data-tab="gallery" onclick="openTab('gallery', this)">
+          <span class="sb-left"><span class="sb-ico">🖼️</span> Photo Gallery</span>
+          <span class="sb-sign">+</span>
         </button>
-        <button class="tab-btn" data-tab="recorded" onclick="openTab('recorded', this)">
-          <span class="nav-icon">🎬</span> Recorded Classes
+
+        <button class="sb-item" data-tab="results" onclick="openTab('results', this)">
+          <span class="sb-left"><span class="sb-ico">📊</span> My Results</span>
         </button>
-        <button class="tab-btn" data-tab="forms" onclick="openTab('forms', this)">
-          <span class="nav-icon">📋</span> Recent Forms
+
+        <button class="sb-item" data-tab="fees" onclick="openTab('fees', this)">
+          <span class="sb-left"><span class="sb-ico">💳</span> Fee Payment</span>
         </button>
-        <button class="tab-btn" data-tab="gallery" onclick="openTab('gallery', this)">
-          <span class="nav-icon">🖼️</span> Photo Gallery
-        </button>
-        <button class="tab-btn" data-tab="results" onclick="openTab('results', this)">
-          <span class="nav-icon">📊</span> My Results
-        </button>
-        <button class="tab-btn" data-tab="fees" onclick="openTab('fees', this)">
-          <span class="nav-icon">💳</span> Fee Payment
-        </button>
-        <button class="tab-btn" data-tab="about" onclick="openTab('about', this)">
-          <span class="nav-icon">ℹ️</span> About Us
+
+        <div class="sb-divider"></div>
+
+        <button class="sb-item" data-tab="about" onclick="openTab('about', this)">
+          <span class="sb-left"><span class="sb-ico">ℹ️</span> About Us</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button class="sidebar-action" onclick="forceRefresh()">↻ Refresh Portal</button>
-        <button class="sidebar-action" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
-        <button class="sidebar-action logout" onclick="logoutUser()">🚪 Logout</button>
+        <button class="sb-foot-btn" onclick="forceRefresh()">↻ Refresh</button>
+        <button class="sb-foot-btn" id="sidebarThemeBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <button class="sb-foot-btn logout" onclick="logoutUser()">🚪 Logout</button>
       </div>
     </aside>
 
@@ -1504,7 +1638,7 @@
         <button class="vg-see-all" onclick="openTab('gallery')">See all success stories ›</button>
       </section>
 
-      <div class="current-section-bar">
+      <div class="current-section-bar" id="sectionBar">
         <div class="current-section-title" id="sectionTitle">📝 Test Series</div>
         <button class="mini-action-btn" id="sectionActionBtn" onclick="openSidebar()">☰ Menu</button>
       </div>
@@ -1803,7 +1937,6 @@
         contact: "8292788971"
       },
 
-      // 💳 Fee Payment (Sirf Monthly aur One-Time Payment)
       payment: {
         ownerName: "Aspire Coaching Centre",
         upiId: "rahu.vatsa@ybl",
@@ -1822,7 +1955,6 @@
         ]
       },
 
-      // 📺 Live Classes
       liveClasses: [
         {
           subject: "Maths",
@@ -1842,7 +1974,6 @@
         }
       ],
 
-      // 🎬 Recorded Classes
       recordedClasses: [
         {
           subject: "Maths",
@@ -1921,6 +2052,8 @@
       about: "ℹ️ About Us"
     };
 
+    const STUDY_TABS = ['tests', 'pdfs', 'live', 'recorded'];
+
     function getSubjectMeta(subject, isPdf = false) {
       const s = (subject || '').toLowerCase();
       if (s.includes('science')) return { cls: 'science', icon: isPdf ? '🧬' : '🔬' };
@@ -1940,6 +2073,15 @@
       initTopperSlider();
       renderFilters();
       renderAll();
+    }
+
+    // ===== ACCORDION TREE TOGGLE =====
+    function toggleSbTree(treeId, signId) {
+      const tree = document.getElementById(treeId);
+      const sign = document.getElementById(signId);
+      if (!tree) return;
+      const isOpen = tree.classList.toggle('open');
+      if (sign) sign.textContent = isOpen ? '−' : '+';
     }
 
     // ===== FLOATING LOGO FAB ROUND POPUP MENU =====
@@ -2115,7 +2257,7 @@
 
     function applyTheme(isDark) {
       document.body.classList.toggle('dark', isDark);
-      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      document.getElementById('sidebarThemeBtn').textContent = isDark ? '☀️ Light' : '🌙 Dark';
     }
 
     function toggleTheme() {
@@ -2137,10 +2279,22 @@
       activeTab = tabId;
       selectedSubject = 'All';
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn, .fab-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sb-item, .sb-sub-item, .fab-item').forEach(b => b.classList.remove('active'));
 
       document.getElementById(tabId).classList.add('active');
       document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
+
+      // Parent Study Material black pill highlight
+      const studyParent = document.getElementById('sbStudyParent');
+      const studyTree = document.getElementById('sbStudyTree');
+      const studySign = document.getElementById('sbStudySign');
+      if (STUDY_TABS.includes(tabId)) {
+        studyParent.classList.add('active');
+        studyTree.classList.add('open');
+        studySign.textContent = '−';
+      } else {
+        studyParent.classList.remove('active');
+      }
 
       document.getElementById('sectionTitle').textContent = TAB_TITLES[tabId] || '';
       document.getElementById('controlsBar').style.display = (tabId === 'about' || tabId === 'fees') ? 'none' : 'flex';
@@ -2162,6 +2316,16 @@
 
       renderFilters();
       renderAll();
+
+      // Selected section ko upar smooth scroll karein
+      if (!fromBack) {
+        const targetBar = document.getElementById('sectionBar');
+        if (targetBar) {
+          setTimeout(() => {
+            targetBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+      }
     }
 
     function setSubject(subj) {
@@ -2224,6 +2388,8 @@
       const q = document.getElementById('searchInput').value.toLowerCase();
 
       document.getElementById('tickerText').textContent = DATA.tickerMessage;
+      const formBadge = document.getElementById('sbFormCount');
+      if (formBadge) formBadge.textContent = (DATA.forms || []).length;
 
       // Render About Us
       const ab = DATA.about;
@@ -2265,7 +2431,7 @@
         </div>
       `).join('') || '<p style="color:var(--muted);">Abhi koi live class scheduled nahi hai.</p>';
 
-      // Render Recorded Classes (+ Add from File Manager)
+      // Render Recorded Classes
       const allVideos = [...localUploadedVideos, ...(DATA.recordedClasses || [])];
       const recList = allVideos.filter(r =>
         (selectedSubject === 'All' || r.subject === selectedSubject) &&
