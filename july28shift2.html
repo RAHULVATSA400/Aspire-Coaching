@@ -738,24 +738,23 @@ function submitQuiz() {
   let accuracy = (correct + wrong) > 0 ? ((correct / (correct + wrong)) * 100).toFixed(1) : 0;
 
   // 1. Aspire Coaching Centre Portal ke Results section me save karein
+  const loggedUser = JSON.parse(localStorage.getItem('aspire_logged_user') || '{}');
   const testResultData = {
-    id: Date.now(),
+    userMobile: loggedUser.mobile || '',
     testName: "RRB ALP CBT-02 (Part-A) Fitter",
     date: new Date().toLocaleDateString('en-IN'),
     time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
     totalQuestions: questions.length,
+    totalMarks: questions.length,
     attempted: correct + wrong,
     correct: correct,
     wrong: wrong,
-    unattempted: unattempted,
-    score: parseFloat(finalScore),
-    maxMarks: questions.length,
-    accuracy: accuracy + "%"
+    score: finalScore
   };
 
-  let savedResults = JSON.parse(localStorage.getItem('aspire_test_results')) || [];
-  savedResults.unshift(testResultData);
-  localStorage.setItem('aspire_test_results', JSON.stringify(savedResults));
+  let savedResults = JSON.parse(localStorage.getItem('aspire_results') || '[]');
+  savedResults.push(testResultData);
+  localStorage.setItem('aspire_results', JSON.stringify(savedResults));
 
   // 2. Agar yeh test iframe/WebView ke andar khula ho to parent window ko bhi message bhejein
   if (window.parent && window.parent !== window) {
