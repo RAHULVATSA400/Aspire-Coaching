@@ -317,7 +317,6 @@
         box-shadow 0.2s ease;
     }
 
-    /* Har item ko alag floating card jaisa look */
     .sidebar .sb-item,
     .sidebar .sb-parent-btn {
       background: var(--sb-pill-light);
@@ -346,7 +345,6 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
     }
 
-    /* Open state — ek-ek karke reveal hone ka delay */
     .sidebar.open .sb-header,
     .sidebar.open .sb-user-pill,
     .sidebar.open .sb-parent-btn,
@@ -373,7 +371,6 @@
     .sidebar.open [data-tab="about"]         { transition-delay: 0.60s; }
     .sidebar.open .sidebar-footer            { transition-delay: 0.65s; }
 
-    /* Header aur User pill ko bhi floating card banayein */
     .sidebar .sb-header {
       display: flex;
       align-items: center;
@@ -498,7 +495,6 @@
       line-height: 1;
     }
 
-    /* Active Black Pill Text */
     .sb-item.active,
     .sb-parent-btn.active {
       color: #ffffff;
@@ -521,7 +517,6 @@
       color: #ffffff;
     }
 
-    /* Nested Tree-View Accordion */
     .sb-tree {
       margin: 2px 0 8px 22px;
       padding-left: 12px;
@@ -598,7 +593,6 @@
       z-index: 5;
     }
 
-    /* ===== CLEAN MINIMAL TOP BAR (NO BANNER) ===== */
     .top-brand-bar {
       display: flex;
       align-items: center;
@@ -693,32 +687,32 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* ===== TOPPERS SECTION ===== */
+    /* ===== TOPPERS SECTION (ALL BORDERS REMOVED) ===== */
     .toppers-section {
       margin-bottom: 24px;
-      background: linear-gradient(180deg, #fffdf2 0%, #ffffff 100%);
-      border: 1px solid rgba(217, 164, 6, 0.22);
-      border-radius: 24px;
-      padding: 18px 0 16px;
-      box-shadow: var(--shadow);
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 12px 0 14px;
+      box-shadow: none;
       overflow: hidden;
     }
     body.dark .toppers-section {
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, #0f172a 100%);
-      border-color: rgba(245, 158, 11, 0.28);
+      background: transparent;
+      border: none;
     }
     .toppers-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px 14px;
+      padding: 0 6px 14px;
     }
     .toppers-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
     .toppers-title span { color: #b45309; }
     body.dark .toppers-title span { color: #fbbf24; }
     .toppers-badge {
       background: var(--surface-solid);
-      border: 1px solid rgba(217, 164, 6, 0.35);
+      border: none;
       color: #b45309;
       font-size: 0.72rem;
       font-weight: 700;
@@ -753,7 +747,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(217, 164, 6, 0.45);
+      border: none;
       background: rgba(255, 255, 255, 0.92);
       color: #b45309;
       font-size: 1.4rem;
@@ -770,7 +764,7 @@
     body.dark .vg-nav-btn {
       background: rgba(15, 23, 42, 0.9);
       color: #fbbf24;
-      border-color: rgba(245, 158, 11, 0.45);
+      border: none;
     }
     .vg-nav-btn:active { transform: translateY(-50%) scale(0.92); }
     .vg-nav-btn.prev { left: 10px; }
@@ -782,11 +776,10 @@
       background: var(--surface-solid);
       border-radius: 14px;
       overflow: hidden;
-      border: 2px solid transparent;
+      border: none;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
       transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
                   opacity 0.55s ease,
-                  border-color 0.4s ease,
                   box-shadow 0.4s ease;
       cursor: pointer;
       user-select: none;
@@ -825,8 +818,8 @@
       transform: translateX(0) scale(1.13);
       z-index: 5;
       opacity: 1;
-      border-color: #eab308;
-      box-shadow: 0 14px 30px rgba(234, 179, 8, 0.28);
+      border: none;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
     }
     .vg-card.prev { transform: translateX(-122%) scale(0.92); z-index: 3; opacity: 0.92; }
     .vg-card.next { transform: translateX(122%) scale(0.92); z-index: 3; opacity: 0.92; }
@@ -836,11 +829,11 @@
 
     .vg-see-all {
       display: block;
-      width: calc(100% - 32px);
+      width: calc(100% - 12px);
       margin: 12px auto 0;
       padding: 11px 16px;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: none;
       background: var(--surface-solid);
       color: var(--text);
       font-size: 0.84rem;
@@ -2362,7 +2355,6 @@
       document.getElementById(tabId).classList.add('active');
       document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
 
-      // Parent Study Material black pill highlight
       const studyParent = document.getElementById('sbStudyParent');
       const studyTree = document.getElementById('sbStudyTree');
       const studySign = document.getElementById('sbStudySign');
@@ -2395,7 +2387,6 @@
       renderFilters();
       renderAll();
 
-      // Selected section ko upar smooth scroll karein
       if (!fromBack) {
         const targetBar = document.getElementById('sectionBar');
         if (targetBar) {
