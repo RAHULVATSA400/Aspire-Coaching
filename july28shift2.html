@@ -205,12 +205,17 @@
     margin-bottom: 20px;
   }
 
+  .q-table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+
   .q-table {
     width: 100%;
     border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     text-align: center;
+    min-width: 480px;
   }
 
   .q-table th, .q-table td {
@@ -222,6 +227,7 @@
   .q-table th {
     background: var(--primary);
     color: #fff;
+    font-weight: 700;
   }
 
   .options-list {
@@ -555,16 +561,28 @@ const questions = [
     id: 34,
     section: "Reasoning",
     q: `संख्याओं/प्रतीकों के एक समूह को नीचे दिए गए कूट और उसके बाद की शर्तों के अनुसार अक्षर कूट का उपयोग करके कूटबद्ध किया जाता है। शर्तों का अनुसरण करते हुए कूट का सही संयोजन ही आपका उत्तर है।
-<table class="q-table">
-  <tr><th>संख्या/प्रतीक</th><td>&amp;</td><td>8</td><td>$</td><td>9</td><td>5</td></tr>
-  <tr><th>कूट</th><td>F</td><td>B</td><td>M</td><td>C</td><td>T</td></tr>
-</table>
-(i) यदि पहला अवयव एक प्रतीक है और अंतिम अवयव एक विषम संख्या है, तो इन दोनों के कूट आपस में बदल दिए जाने चाहिए।
-निम्नलिखित समूह के लिए कूट क्या होगा?
+नोट: यदि किसी भी शर्त का अनुसरण नहीं किया जाता है, तो तालिका में दिए गए अनुसार संबंधित संख्या/प्रतीक के लिए कूट का सीधे अनुसरण किया जाना चाहिए।
+<div class="q-table-wrap">
+  <table class="q-table">
+    <tr>
+      <th>संख्या/प्रतीक</th>
+      <td>3</td><td>@</td><td>8</td><td>4</td><td>$</td><td>&amp;</td><td>2</td><td>%</td><td>#</td><td>1</td><td>+</td><td>9</td><td>7</td><td>5</td>
+    </tr>
+    <tr>
+      <th>कूट</th>
+      <td>U</td><td>G</td><td>B</td><td>K</td><td>M</td><td>F</td><td>X</td><td>R</td><td>E</td><td>Q</td><td>S</td><td>C</td><td>V</td><td>T</td>
+    </tr>
+  </table>
+</div>
+शर्तें –<br>
+(I) यदि पहला अवयव एक प्रतीक है और अंतिम अवयव एक विषम संख्या है, तो इन दोनों (पहले और अंतिम अवयवों) के कूट आपस में बदल दिए जाने चाहिए।<br>
+(II) यदि पहला अवयव एक विषम संख्या है और अंतिम अवयव सम संख्या है, तो पहले और अंतिम अवयवों को © के रूप में कूटबद्ध किया जाना चाहिए।<br>
+(III) यदि द्वितीय और तृतीय दोनों अवयव पूर्ण वर्ग हैं, तो तृतीय अवयव को द्वितीय अवयव के कूट के रूप में कूटबद्ध किया जाना है।<br><br>
+निम्नलिखित समूह के लिए कूट क्या होगा?<br>
 <strong>&amp; 8 $ 9 5</strong>`,
     options: ["A. FCBMT", "B. TBMCF", "C. TCMBF", "D. FBMCT"],
     ans: 1,
-    sol: "शर्त (i) के अनुसार पहला (&=F) और अंतिम (5=T) आपस में बदल जाते हैं => TBMCF।"
+    sol: "दिए गए समूह '& 8 $ 9 5' में पहला अवयव (&) एक प्रतीक है और अंतिम अवयव (5) एक विषम संख्या है। अतः शर्त (I) लागू होती है, जिसके अनुसार पहला (&=F) और अंतिम (5=T) के कूट आपस में बदल जाते हैं। सामान्य कूट: F B M C T → शर्त (I) के बाद: T B M C F।"
   },
   { id: 35, section: "Maths", q: "यदि 3x - 2y + 3z = 8, 4x - 3y + 2z = 4 और 2x + y - z = 1, तो क्रमशः x, y और z ज्ञात कीजिए।", options: ["A. 1, 2 और 3", "B. 2, 1 और 3", "C. 3, 1 और 2", "D. 2, 3 और 1"], ans: 0, sol: "समीकरणों में x=1, y=2, z=3 रखने पर तीनों संतुष्ट होते हैं।" },
   { id: 36, section: "Basic Science & ED", q: "कम्प्यूटिंग में CPU का पूर्ण रूप क्या है?", options: ["A. Computer Processing Unit (कंप्यूटर प्रोसेसिंग यूनिट)", "B. Core Processing Unit (कोर प्रोसेसिंग यूनिट)", "C. Control Processing Unit (कंट्रोल प्रोसेसिंग यूनिट)", "D. Central Processing Unit (सेंट्रल प्रोसेसिंग यूनिट)"], ans: 3, sol: "CPU का पूरा नाम Central Processing Unit होता है।" },
@@ -582,10 +600,12 @@ const questions = [
     id: 47,
     section: "Maths",
     q: `यदि निम्नलिखित आंकड़ों का माध्य 45 है, तो x का मान ज्ञात कीजिए।
-<table class="q-table">
-  <tr><th>वर्ग</th><td>10-20</td><td>20-30</td><td>30-40</td><td>40-50</td><td>50-60</td></tr>
-  <tr><th>बारंबारता</th><td>23</td><td>30</td><td>31</td><td>45</td><td>x</td></tr>
-</table>`,
+<div class="q-table-wrap">
+  <table class="q-table">
+    <tr><th>वर्ग</th><td>10-20</td><td>20-30</td><td>30-40</td><td>40-50</td><td>50-60</td></tr>
+    <tr><th>बारंबारता</th><td>23</td><td>30</td><td>31</td><td>45</td><td>x</td></tr>
+  </table>
+</div>`,
     options: ["A. 160", "B. 162", "C. 180", "D. 188"],
     ans: 0,
     sol: "मध्यमान (15, 25, 35, 45, 55) के साथ ∑fx / ∑f = 45 हल करने पर x = 160 प्राप्त होता है।"
