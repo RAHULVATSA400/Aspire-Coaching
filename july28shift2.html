@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -411,6 +411,17 @@
     border-radius: 6px;
     font-size: 0.92rem;
   }
+
+  .saved-banner {
+    background: rgba(22, 163, 74, 0.12);
+    color: var(--success);
+    border: 1px solid var(--success);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
 </style>
 </head>
 <body>
@@ -474,9 +485,13 @@
   <!-- Result & Analysis Area -->
   <div id="result-section">
     <div class="quiz-card">
+      <div class="saved-banner">✅ Result aapke Aspire Coaching Centre portal ke Results section me save ho gaya hai!</div>
       <h2>Detailed Performance Analysis - Aspire Coaching Centre</h2>
       <div class="stats-grid" id="stats-grid"></div>
-      <button class="btn btn-next" onclick="location.reload()">Restart Test</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-next" onclick="location.reload()">Restart Test</button>
+        <a href="index.html" class="btn btn-prev" style="text-decoration:none;">← Back to Aspire Portal</a>
+      </div>
     </div>
 
     <div id="solutions-container"></div>
@@ -1197,7 +1212,7 @@ questions.forEach((q, index) => {
 
 let currentIndex = 0;
 let userAnswers = new Array(questions.length).fill(null);
-let timeLeft = 90 * 60; // 30 Minutes
+let timeLeft = 30 * 60; // 30 Minutes
 let timerInterval;
 
 function startTimer() {
@@ -1321,6 +1336,26 @@ function submitQuiz() {
 
   let finalScore = (correct - wrong / 3).toFixed(2);
   let accuracy = (correct + wrong) > 0 ? ((correct / (correct + wrong)) * 100).toFixed(1) : 0;
+
+  // Aspire Coaching Centre Portal ke Results section me save karne ke liye
+  const testResultData = {
+    id: Date.now(),
+    testName: "RRB ALP CBT-02 (Part-A) Fitter",
+    date: new Date().toLocaleDateString('en-IN'),
+    time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+    totalQuestions: questions.length,
+    attempted: correct + wrong,
+    correct: correct,
+    wrong: wrong,
+    unattempted: unattempted,
+    score: parseFloat(finalScore),
+    maxMarks: questions.length,
+    accuracy: accuracy + "%"
+  };
+
+  let savedResults = JSON.parse(localStorage.getItem('aspire_test_results')) || [];
+  savedResults.unshift(testResultData);
+  localStorage.setItem('aspire_test_results', JSON.stringify(savedResults));
 
   document.getElementById('stats-grid').innerHTML = `
     <div class="stat-box score"><h3>${finalScore}</h3><p>Final Score (Out of 100)</p></div>
